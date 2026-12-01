@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Cómo tratar los datos faltantes?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -523,105 +522,6 @@ Sterne et al. (2009) recomiendan incluir en un informe:
 | Se analiza una sola base de `mice()`                      | Se pierde la incertidumbre                             | Analizar las $m$ bases y usar `pool()`                       |
 | El resultado cambia en cada ejecución                     | `mice()` usa números aleatorios                        | Fijar `seed`                                                 |
 | `could not find function "mice"`                          | No se cargó el paquete                                 | Ejecutar `library(mice)`                                     |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. ¿Qué mecanismo es?**</span> {.toc-ignore}
-
-Clasifique cada caso como MCAR, MAR o MNAR, e indique qué supuesto se hace:
-
-- Un sensor de temperatura falla por cortes de energía, sin relación con el clima.
-- En una encuesta, las personas mayores responden menos las preguntas digitales, y la edad se registró.
-- Quienes tienen más deudas no reportan su valor.
-
-<details>
-<summary>Ver solución</summary>
-
-El primero sería MCAR, el segundo MAR y el tercero MNAR. En los tres casos es un supuesto basado en lo que se sabe del estudio, porque los datos por sí solos no lo demuestran.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Comparar grupos**</span> {.toc-ignore}
-
-Calcule el porcentaje de faltantes de `piso` por tipo de vivienda. ¿Parecen MCAR?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-tipo <- tolower(viviendas$tipo)
-tipo[tipo == "apto"] <- "apartamento"
-
-round(100 * tapply(is.na(viviendas$piso), tipo, mean), 1)
-```
-
-Falta en el 27.1 % de los apartamentos y en el 39 % de las casas. La falta se relaciona con el tipo, así que no parece MCAR. Además, en las casas el piso podría no aplicar.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. El efecto de la media**</span> {.toc-ignore}
-
-Impute `Solar.R` con su media y compare la desviación estándar antes y después.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-solar <- replace(aire$Solar.R, is.na(aire$Solar.R), mean(aire$Solar.R, na.rm = TRUE))
-round(c(antes = sd(aire$Solar.R, na.rm = TRUE), despues = sd(solar)), 1)
-```
-
-Baja poco, porque solo faltan 7 datos. El efecto depende de cuántos valores se reemplazan.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Imputación múltiple**</span> {.toc-ignore}
-
-Con `aire`, use `mice()` con 20 bases para estimar la media de `Solar.R`. Compárela con la media de los datos disponibles.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-ajuste_solar <- with(imputacion, lm(Solar.R ~ 1))
-round(summary(pool(ajuste_solar))[, c("estimate", "std.error")], 2)
-
-round(mean(aire$Solar.R, na.rm = TRUE), 2)
-```
-
-La base `imputacion` ya contiene `Solar.R`. Las dos medias son parecidas, porque faltan pocos datos.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Explore el mecanismo de piso**</span> {.toc-ignore}
-
-Siga los pasos 2 y 3 de [¿Cómo se explora el mecanismo?](#cómo-se-explora-el-mecanismo) para la variable `piso`: compare el porcentaje de faltantes por zona, la mediana del precio con y sin el dato, y aplique la prueba de Little. ¿Qué supuesto adoptaría y por qué?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-falta_piso <- is.na(viviendas$piso)
-round(100 * tapply(falta_piso, viviendas$zona, mean), 1)
-tapply(viviendas$preciom, falta_piso, median)
-mcar_test(numericas)
-```
-
-El porcentaje de faltantes cambia según la zona: va del 26.7 % en la Zona Sur al 44.4 % en la Zona Centro. El precio mediano es parecido en los dos grupos, pero la prueba de Little rechaza MCAR, así que hay evidencia contra MCAR. Se puede asumir MAR si se incluyen en la imputación la zona y el tipo, que también se relaciona con la falta, como se vio en el reto 2. Sin embargo, `piso` puede no aplicar en una casa de un solo nivel. Si es así, el faltante no se imputa: se recodifica, como se explicó en [¿Todo faltante se debe llenar?](#todo-faltante-se-debe-llenar).
-
-</details>
-</div>
 
 <br/>
 

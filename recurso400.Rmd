@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Cómo importar datos?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -216,61 +215,6 @@ Hay que comprobar el número de filas y columnas, que las variables numéricas n
 | Solo llegan 1000 filas desde la API         | Es el límite por defecto                               | Agregar `$limit` a la dirección                       |
 | Aviso `One or more parsing issues`         | Algunos valores no coinciden con el tipo de su columna | Revisar con `problems(datos)`                         |
 | Un token queda en un repositorio público    | Se escribió en el código                               | Revocarlo y usar `.Renviron`                          |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Elegir la función**</span>
-
-Abrió un archivo en el Bloc de notas y la primera línea dice `id;zona;estrato;preciom`, y un precio aparece como `250,5`. ¿Qué función usa?
-
-<details>
-<summary>Ver solución</summary>
-
-`read_csv2()`, porque las columnas se separan con punto y coma, y el decimal es una coma.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Importar y revisar**</span>
-
-Importe `viviendas.xlsx` y calcule cuántas viviendas tiene y cuántos datos faltan en `parquea`.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-library(readxl)
-
-datos <- read_excel("data/ejemplos/viviendas.xlsx", sheet = 1)
-nrow(datos)
-sum(is.na(datos$parquea))
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Guardar para usar después**</span>
-
-Guarde `viviendas` en un archivo `RDS`, léalo de nuevo y compruebe que tiene las mismas dimensiones. Use un archivo temporal para no llenar su carpeta.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-archivo <- tempfile(fileext = ".rds")
-saveRDS(viviendas, archivo)
-
-copia <- readRDS(archivo)
-identical(dim(copia), dim(viviendas))
-```
-
-</details>
-</div>
 
 <br/>
 

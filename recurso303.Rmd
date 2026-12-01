@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Cómo graficar una variable numérica?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -257,98 +256,6 @@ ggplot(largo, aes(x = valor)) +
 | `facet_wrap()` da error o un solo panel                  | Los datos están en formato ancho                       | Pasarlos a formato largo con `pivot_longer()`                |
 | Un panel se ve plano y otro lleno                        | Todos los paneles usan la misma escala                 | Usar `scales = "free"` y comparar formas, no alturas         |
 | `sapply()` devuelve una tabla al revés                   | Cada variable queda en una columna                     | Trasponer con `t()`                                          |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Probar anchos**</span>
-
-Haga un histograma de la edad de todos los corredores con intervalos de 5 años. Fije los ejes para que contengan todas las barras y describa la forma.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r fig-reto1, fig.width=8, fig.height=4.4, fig.cap="Edad de los corredores", fig.alt="Histograma de la edad, con mayor frecuencia entre 30 y 35 años y cola hacia las edades altas", out.width="100%"}
-range(CarreraLuz22$edad)
-
-ggplot(CarreraLuz22, aes(x = edad)) +
-  geom_histogram(breaks = seq(10, 80, 5), fill = "#034A94", color = "white") +
-  scale_x_continuous(limits = c(10, 80), breaks = seq(10, 80, 10), expand = c(0, 0)) +
-  scale_y_continuous(limits = c(0, 500), breaks = seq(0, 500, 100), expand = c(0, 0)) +
-  labs(x = "Edad (años)", y = "Número de corredores") +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))
-```
-
-La distribución tiene su pico entre 30 y 35 años, y una cola hacia las edades altas. Es asimétrica a la derecha.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Comparar grupos**</span>
-
-Compare la edad de hombres y mujeres con un gráfico de cajas. ¿Qué grupo tiene la mediana más alta?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r fig-reto2, fig.width=8, fig.height=3.4, fig.cap="Edad de los corredores por sexo", fig.alt="Dos cajas horizontales: la mediana de los hombres es 37 años y la de las mujeres 34", out.width="100%"}
-ggplot(CarreraLuz22, aes(x = edad, y = sex)) +
-  geom_boxplot(fill = "#D8ECF7", color = "#034A94") +
-  scale_x_continuous(limits = c(10, 80), breaks = seq(10, 80, 10), expand = c(0, 0)) +
-  labs(x = "Edad (años)", y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))
-
-tapply(CarreraLuz22$edad, CarreraLuz22$sex, median)
-```
-
-Los hombres tienen la mediana más alta, con 37 años frente a 34.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. ¿Qué zona varía más?**</span>
-
-Haga un gráfico de cajas del precio de las viviendas por zona, ordenado por la mediana. ¿Qué zona parece tener mayor dispersión en el 50 % central? Compruébelo con el rango intercuartílico.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r fig-reto3, fig.width=8, fig.height=4.2, fig.cap="Precio de las viviendas por zona", fig.alt="Gráfico de cajas horizontal por zona; la Zona Oeste tiene la mediana más alta y la caja más ancha", out.width="100%"}
-viviendas <- subset(vivienda_faltantes, !is.na(preciom) & !is.na(zona))
-
-ggplot(viviendas, aes(x = preciom, y = reorder(zona, preciom, median))) +
-  geom_boxplot(fill = "#D8ECF7", color = "#034A94") +
-  scale_x_continuous(limits = c(0, 2000), breaks = seq(0, 2000, 500), expand = c(0, 0)) +
-  labs(x = "Precio (millones de pesos)", y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))
-
-tapply(viviendas$preciom, viviendas$zona, IQR)
-```
-
-La caja más ancha es la de la Zona Oeste, que tiene el rango intercuartílico más alto, con 505.5 millones.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. ¿Qué gráfico elegiría?**</span>
-
-Indique qué gráfico usaría en cada caso: 8000 precios de viviendas; los tiempos de cinco categorías de corredores; los tiempos de dos grupos cuya forma se quiere comparar.
-
-<details>
-<summary>Ver solución</summary>
-
-Histograma para los precios, porque hay muchos datos y una sola variable. Cajas para las categorías, porque se comparan varios grupos. Curvas de densidad para los dos grupos, porque se superponen con facilidad.
-
-</details>
-</div>
 
 <br/>
 

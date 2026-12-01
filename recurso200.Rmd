@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Conceptos básicos**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -391,7 +390,7 @@ Si una fila tiene dos unos, o solo ceros, hay un empate, y `max.col()` elige una
 <div class="content-box-gray">
 ### <span style="color:#686868">**¿Cuántas indicadoras se necesitan?**</span>
 
-Con $k$ categorías bastan $k - 1$ indicadoras, porque la que falta se deduce de las demás: si un cliente tiene 0 en cuatro columnas de estado civil, pertenece a la quinta. Los modelos de regresión, que se estudian en la Unidad 3, usan $k - 1$ indicadoras y dejan una **categoría de referencia** ([Çetinkaya-Rundel y Hardin, 2021](https://openintro-ims1.netlify.app/)). **R** lo hace solo cuando la variable es un factor o texto.
+Con $k$ categorías bastan $k - 1$ indicadoras, porque la que falta se deduce de las demás: si un cliente tiene 0 en cuatro columnas de estado civil, pertenece a la quinta. Los modelos de regresión usan $k - 1$ indicadoras y dejan una **categoría de referencia** ([Çetinkaya-Rundel y Hardin, 2021](https://openintro-ims1.netlify.app/)). **R** lo hace solo cuando la variable es un factor o texto.
 </div>
 
 <br/>
@@ -684,159 +683,6 @@ Hill los presentó como ayudas para pensar, no como una lista que se deba cumpli
 | Graficar cada indicadora por separado             | La variable está repartida en varias columnas    | Volver a una sola variable y hacer una tabla o un gráfico de barras |
 | Una fila de indicadoras no suma 1                 | Error de digitación, dato faltante o dos categorías marcadas | Revisar con `rowSums()` antes de reconstruir |
 | `max.col()` da otro resultado en cada ejecución   | Hay filas con dos unos o solo con ceros          | Reconstruir solo las filas que suman 1              |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Identifique los elementos**</span>
-
-Suponga que una universidad selecciona al azar 200 de sus 8,000 estudiantes de pregrado y les pregunta cuántas horas estudian por semana. El promedio fue de 14 horas. Indique la población, la muestra, la unidad de análisis, la variable, el parámetro y la estimación.
-
-<details>
-<summary>Ver solución</summary>
-
-- **Población:** los 8,000 estudiantes de pregrado.
-- **Muestra:** los 200 seleccionados.
-- **Unidad de análisis:** cada estudiante.
-- **Variable:** horas de estudio por semana. Es cuantitativa continua si se mide el tiempo.
-- **Parámetro:** promedio de horas de los 8,000, que se desconoce.
-- **Estimación:** 14 horas.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Clasifique las variables**</span>
-
-Indique el tipo y la escala de cada variable: estrato de una vivienda, número de habitaciones, precio de venta y zona de la ciudad.
-
-<details>
-<summary>Ver solución</summary>
-
-| Variable              | Tipo                  | Escala    |
-|:----------------------|:----------------------|:----------|
-| Estrato               | Cualitativa ordinal   | Ordinal   |
-| Número de habitaciones | Cuantitativa discreta | Razón    |
-| Precio de venta       | Cuantitativa continua | Razón     |
-| Zona                  | Cualitativa nominal   | Nominal   |
-
-El precio se trata como continuo porque puede tomar muchísimos valores, aunque se exprese en pesos.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. ¿Confusora, mediadora o moderadora?**</span>
-
-Identifique el papel de la tercera variable en cada caso hipotético:
-
-- Un programa de ejercicio mejora el estado físico, y eso reduce la presión arterial.
-- Un medicamento funciona en adultos, pero no en niños.
-- En los incendios con más bomberos hay más daños. El tamaño del incendio influye en ambos.
-
-<details>
-<summary>Ver solución</summary>
-
-- **Estado físico:** mediadora, porque explica cómo actúa el programa.
-- **Edad:** moderadora, porque cambia el efecto del medicamento.
-- **Tamaño del incendio:** confusora, porque influye en la cantidad de bomberos y en los daños.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. La muestra por comodidad**</span>
-
-Una persona toma los primeros 50 registros de `CarreraLuz22` en lugar de una muestra aleatoria. Calcule la media de esos 50 tiempos y compárela con la de todos los atletas. ¿Qué concluye?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-mean(head(CarreraLuz22$timerun / 60, 50))
-mean(CarreraLuz22$timerun / 60)
-```
-
-El archivo está ordenado por tiempo, así que los primeros registros son los atletas más rápidos. Por eso su media es mucho menor que la de todos. Tomar lo primero es un muestreo por conveniencia y produce un resultado sesgado. Conviene seleccionar al azar.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Revise los datos**</span>
-
-Use `table()` para revisar las ciudades que contienen `Bogot` en la variable `origen`. ¿Qué problema encuentra? ¿Por qué importa?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-table(grep("Bogot", CarreraLuz22$origen, value = TRUE))
-```
-
-La misma ciudad aparece escrita de varias maneras. Si no se corrige, una tabla la contará como ciudades distintas. Por eso los datos se revisan antes de analizarlos.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 6. Muestras de una distribución exponencial**</span>
-
-Genere 10 muestras aleatorias de tamaño 100 de una distribución exponencial con media 10 y desviación estándar 10. Use `rexp(n = 100, rate = 0.1)` y estime la media y la desviación estándar en cada muestra. ¿Qué observa?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-set.seed(2022)
-muestras <- replicate(10, rexp(n = 100, rate = 0.1))
-
-round(rbind(media = colMeans(muestras),
-            desviacion = apply(muestras, 2, sd)), 2)
-```
-
-Las estimaciones cambian de una muestra a otra, pero se ubican alrededor de los parámetros: 10 para la media y 10 para la desviación estándar.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 7. El nivel educativo en una sola variable**</span>
-
-La siguiente base guarda el nivel educativo de cinco clientes en cuatro indicadoras. Revise las filas, construya una sola variable ordinal llamada `educacion` y haga su tabla de frecuencias. ¿Qué cliente no se puede clasificar y por qué?
-
-```{r}
-educ <- data.frame(
-  id_cliente = c("C101", "C102", "C103", "C104", "C105"),
-  basica     = c(0, 1, 0, 0, 0),
-  pregrado   = c(1, 0, 0, 1, 1),
-  maestria   = c(0, 0, 1, 1, 0),
-  doctorado  = c(0, 0, 0, 0, 0)
-)
-```
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-niveles_educ <- educ[, c("basica", "pregrado", "maestria", "doctorado")]
-solo_0_y_1 <- apply(niveles_educ, 1, function(fila) all(fila %in% c(0, 1)))
-validas <- solo_0_y_1 & rowSums(niveles_educ) == 1
-educ[!validas, ]
-
-educ$educacion <- NA
-educ$educacion[validas] <- colnames(niveles_educ)[max.col(niveles_educ[validas, ])]
-educ$educacion <- factor(educ$educacion, levels = colnames(niveles_educ), ordered = TRUE)
-educ[, c("id_cliente", "educacion")]
-table(educ$educacion, useNA = "ifany")
-```
-
-El cliente C104 tiene un 1 en pregrado y otro en maestría. No se puede saber cuál es su nivel sin volver a la fuente, así que queda como faltante. Si la base registra el máximo nivel alcanzado, la fila es un error de registro.
-
-</details>
-</div>
 
 <br/>
 

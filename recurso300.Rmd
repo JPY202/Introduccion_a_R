@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Qué es un gráfico?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -224,75 +223,6 @@ ggplot(estratos, aes(x = estrato, y = viviendas)) +
 | `Removed 2 rows containing...`                            | Hay datos faltantes, o `limits` deja datos por fuera   | Filtrar los faltantes o ampliar `limits`                     |
 | Las barras salen en otro color                            | El color se escribió dentro de `aes()`                 | Escribir `fill = "#034A94"` fuera de `aes()`                 |
 | El lector no sabe qué se mide                            | Faltan el título, la unidad o los ejes                 | Revisar los elementos clave antes de publicar                |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Identificar los elementos**</span>
-
-Observe la figura del número de viviendas por estrato. Indique cuál es el eje de valores, cuál es el eje de conceptos y qué elemento clave le falta. ¿Por qué esta figura no necesita leyenda?
-
-<details>
-<summary>Ver solución</summary>
-
-El eje de valores es el vertical, con el número de viviendas. El eje de conceptos es el horizontal, con los estratos. Le falta la fuente de los datos. No necesita leyenda porque todas las barras representan lo mismo.
-
-</details>
-
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Su primer gráfico con ggplot2**</span>
-
-Haga un gráfico de barras del número de viviendas por tipo. Antes unifique las categorías como se hizo en [Tablas de frecuencia](recurso201.html). Fije el eje para que contenga las barras.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r fig-reto5, fig.width=8, fig.height=3.2, fig.cap="Número de viviendas por tipo", fig.alt="Dos barras horizontales: 5106 apartamentos y 3221 casas", out.width="100%"}
-tipo <- tolower(vivienda_faltantes$tipo)
-tipo[tipo == "apto"] <- "apartamento"
-
-tipos <- as.data.frame(table(tipo))
-names(tipos) <- c("tipo", "viviendas")
-
-ggplot(tipos, aes(x = viviendas, y = reorder(tipo, viviendas))) +
-  geom_col(fill = "#034A94", width = 0.6) +
-  scale_x_continuous(limits = c(0, 6000), breaks = seq(0, 6000, 1000), expand = c(0, 0)) +
-  labs(x = "Número de viviendas", y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.y = element_blank(), plot.margin = margin(10, 20, 5, 5))
-```
-
-</details>
-
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Corregir el código**</span>
-
-El siguiente código busca un gráfico de barras azules de los estratos, pero las barras salen de otro color, con una leyenda que no sirve. ¿Cuál es el error?
-
-```{r, eval=FALSE}
-ggplot(estratos, aes(x = estrato, y = viviendas, fill = "#034A94")) +
-  geom_col()
-```
-
-<details>
-<summary>Ver solución</summary>
-
-El color está dentro de `aes()`. Allí **R** lo interpreta como una variable con un único valor, y no como un color. Debe escribirse dentro de `geom_col()`:
-
-```{r, eval=FALSE}
-ggplot(estratos, aes(x = estrato, y = viviendas)) +
-  geom_col(fill = "#034A94")
-```
-
-</details>
-
-</div>
 
 <br/>
 

@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Conceptos básicos</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>Conceptos básicos</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -1256,8 +1236,7 @@ necesitan?</strong></span></h3>
 <p>Con <span class="math inline">\(k\)</span> categorías bastan <span
 class="math inline">\(k - 1\)</span> indicadoras, porque la que falta se
 deduce de las demás: si un cliente tiene 0 en cuatro columnas de estado
-civil, pertenece a la quinta. Los modelos de regresión, que se estudian
-en la Unidad 3, usan <span class="math inline">\(k - 1\)</span>
+civil, pertenece a la quinta. Los modelos de regresión usan <span class="math inline">\(k - 1\)</span>
 indicadoras y dejan una <strong>categoría de referencia</strong> (<a
 href="https://openintro-ims1.netlify.app/">Çetinkaya-Rundel y Hardin,
 2021</a>). <strong>R</strong> lo hace solo cuando la variable es un
@@ -1929,219 +1908,6 @@ ejecución</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-identifique-los-elementos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Identifique los
-elementos</strong></span></h3>
-<p>Suponga que una universidad selecciona al azar 200 de sus 8,000
-estudiantes de pregrado y les pregunta cuántas horas estudian por
-semana. El promedio fue de 14 horas. Indique la población, la muestra,
-la unidad de análisis, la variable, el parámetro y la estimación.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<ul>
-<li><strong>Población:</strong> los 8,000 estudiantes de pregrado.</li>
-<li><strong>Muestra:</strong> los 200 seleccionados.</li>
-<li><strong>Unidad de análisis:</strong> cada estudiante.</li>
-<li><strong>Variable:</strong> horas de estudio por semana. Es
-cuantitativa continua si se mide el tiempo.</li>
-<li><strong>Parámetro:</strong> promedio de horas de los 8,000, que se
-desconoce.</li>
-<li><strong>Estimación:</strong> 14 horas.</li>
-</ul>
-</details>
-</div>
-<div id="reto-2.-clasifique-las-variables"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Clasifique las
-variables</strong></span></h3>
-<p>Indique el tipo y la escala de cada variable: estrato de una
-vivienda, número de habitaciones, precio de venta y zona de la
-ciudad.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<table>
-<thead>
-<tr class="header">
-<th align="left">Variable</th>
-<th align="left">Tipo</th>
-<th align="left">Escala</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">Estrato</td>
-<td align="left">Cualitativa ordinal</td>
-<td align="left">Ordinal</td>
-</tr>
-<tr class="even">
-<td align="left">Número de habitaciones</td>
-<td align="left">Cuantitativa discreta</td>
-<td align="left">Razón</td>
-</tr>
-<tr class="odd">
-<td align="left">Precio de venta</td>
-<td align="left">Cuantitativa continua</td>
-<td align="left">Razón</td>
-</tr>
-<tr class="even">
-<td align="left">Zona</td>
-<td align="left">Cualitativa nominal</td>
-<td align="left">Nominal</td>
-</tr>
-</tbody>
-</table>
-<p>El precio se trata como continuo porque puede tomar muchísimos
-valores, aunque se exprese en pesos.</p>
-</details>
-</div>
-<div id="reto-3.-confusora-mediadora-o-moderadora"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. ¿Confusora, mediadora o
-moderadora?</strong></span></h3>
-<p>Identifique el papel de la tercera variable en cada caso
-hipotético:</p>
-<ul>
-<li>Un programa de ejercicio mejora el estado físico, y eso reduce la
-presión arterial.</li>
-<li>Un medicamento funciona en adultos, pero no en niños.</li>
-<li>En los incendios con más bomberos hay más daños. El tamaño del
-incendio influye en ambos.</li>
-</ul>
-<details>
-<summary>
-Ver solución
-</summary>
-<ul>
-<li><strong>Estado físico:</strong> mediadora, porque explica cómo actúa
-el programa.</li>
-<li><strong>Edad:</strong> moderadora, porque cambia el efecto del
-medicamento.</li>
-<li><strong>Tamaño del incendio:</strong> confusora, porque influye en
-la cantidad de bomberos y en los daños.</li>
-</ul>
-</details>
-</div>
-<div id="reto-4.-la-muestra-por-comodidad"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. La muestra por
-comodidad</strong></span></h3>
-<p>Una persona toma los primeros 50 registros de
-<code>CarreraLuz22</code> en lugar de una muestra aleatoria. Calcule la
-media de esos 50 tiempos y compárela con la de todos los atletas. ¿Qué
-concluye?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>mean(head(CarreraLuz22$timerun / 60, 50))</code></pre>
-<pre><code>[1] 40.55133</code></pre>
-<pre class="r"><code>mean(CarreraLuz22$timerun / 60)</code></pre>
-<pre><code>[1] 65.26274</code></pre>
-<p>El archivo está ordenado por tiempo, así que los primeros registros
-son los atletas más rápidos. Por eso su media es mucho menor que la de
-todos. Tomar lo primero es un muestreo por conveniencia y produce un
-resultado sesgado. Conviene seleccionar al azar.</p>
-</details>
-</div>
-<div id="reto-5.-revise-los-datos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 5. Revise los
-datos</strong></span></h3>
-<p>Use <code>table()</code> para revisar las ciudades que contienen
-<code>Bogot</code> en la variable <code>origen</code>. ¿Qué problema
-encuentra? ¿Por qué importa?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>table(grep(&quot;Bogot&quot;, CarreraLuz22$origen, value = TRUE))</code></pre>
-<pre><code>
-    Bogota     Bogotá Bogota D.c 
-         8          6          1 </code></pre>
-<p>La misma ciudad aparece escrita de varias maneras. Si no se corrige,
-una tabla la contará como ciudades distintas. Por eso los datos se
-revisan antes de analizarlos.</p>
-</details>
-</div>
-<div id="reto-6.-muestras-de-una-distribución-exponencial"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 6. Muestras de una
-distribución exponencial</strong></span></h3>
-<p>Genere 10 muestras aleatorias de tamaño 100 de una distribución
-exponencial con media 10 y desviación estándar 10. Use
-<code>rexp(n = 100, rate = 0.1)</code> y estime la media y la desviación
-estándar en cada muestra. ¿Qué observa?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>set.seed(2022)
-muestras &lt;- replicate(10, rexp(n = 100, rate = 0.1))
-
-round(rbind(media = colMeans(muestras),
-            desviacion = apply(muestras, 2, sd)), 2)</code></pre>
-<pre><code>            [,1]  [,2] [,3]  [,4] [,5]  [,6] [,7] [,8]  [,9] [,10]
-media      10.21 10.24 9.21 10.38 9.65 10.39 9.83 9.46 11.21 11.09
-desviacion 10.63  9.79 8.92 10.24 8.49 12.08 8.21 8.36 10.08 10.28</code></pre>
-<p>Las estimaciones cambian de una muestra a otra, pero se ubican
-alrededor de los parámetros: 10 para la media y 10 para la desviación
-estándar.</p>
-</details>
-</div>
-<div id="reto-7.-el-nivel-educativo-en-una-sola-variable"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 7. El nivel educativo en
-una sola variable</strong></span></h3>
-<p>La siguiente base guarda el nivel educativo de cinco clientes en
-cuatro indicadoras. Revise las filas, construya una sola variable
-ordinal llamada <code>educacion</code> y haga su tabla de frecuencias.
-¿Qué cliente no se puede clasificar y por qué?</p>
-<pre class="r"><code>educ &lt;- data.frame(
-  id_cliente = c(&quot;C101&quot;, &quot;C102&quot;, &quot;C103&quot;, &quot;C104&quot;, &quot;C105&quot;),
-  basica     = c(0, 1, 0, 0, 0),
-  pregrado   = c(1, 0, 0, 1, 1),
-  maestria   = c(0, 0, 1, 1, 0),
-  doctorado  = c(0, 0, 0, 0, 0)
-)</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>niveles_educ &lt;- educ[, c(&quot;basica&quot;, &quot;pregrado&quot;, &quot;maestria&quot;, &quot;doctorado&quot;)]
-solo_0_y_1 &lt;- apply(niveles_educ, 1, function(fila) all(fila %in% c(0, 1)))
-validas &lt;- solo_0_y_1 &amp; rowSums(niveles_educ) == 1
-educ[!validas, ]</code></pre>
-<pre><code>  id_cliente basica pregrado maestria doctorado
-4       C104      0        1        1         0</code></pre>
-<pre class="r"><code>educ$educacion &lt;- NA
-educ$educacion[validas] &lt;- colnames(niveles_educ)[max.col(niveles_educ[validas, ])]
-educ$educacion &lt;- factor(educ$educacion, levels = colnames(niveles_educ), ordered = TRUE)
-educ[, c(&quot;id_cliente&quot;, &quot;educacion&quot;)]</code></pre>
-<pre><code>  id_cliente educacion
-1       C101  pregrado
-2       C102    basica
-3       C103  maestria
-4       C104      &lt;NA&gt;
-5       C105  pregrado</code></pre>
-<pre class="r"><code>table(educ$educacion, useNA = &quot;ifany&quot;)</code></pre>
-<pre><code>
-   basica  pregrado  maestria doctorado      &lt;NA&gt; 
-        1         2         1         0         1 </code></pre>
-<p>El cliente C104 tiene un 1 en pregrado y otro en maestría. No se
-puede saber cuál es su nivel sin volver a la fuente, así que queda como
-faltante. Si la base registra el máximo nivel alcanzado, la fila es un
-error de registro.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

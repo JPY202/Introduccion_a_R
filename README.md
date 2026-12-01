@@ -1,6 +1,6 @@
 # Introducción a R
 
-Unidad 1 de Métodos y Simulación Estadística, en R Markdown. Cada archivo `.Rmd` genera una página HTML en la carpeta `docs/`.
+Sitio en R Markdown. Cada archivo `.Rmd` genera una página HTML en la carpeta `docs/`.
 
 ## Cómo generar los HTML
 
@@ -15,16 +15,15 @@ Unidad 1 de Métodos y Simulación Estadística, en R Markdown. Cada archivo `.R
 2. Introducción sin título: qué es el tema y qué problema resuelve.
 3. Secciones del tema con `##`, escritas como preguntas, con signos ¿?, y separadas con `<br/>`.
 4. `## Errores frecuentes`: tabla con Problema, Causa y Solución.
-5. `## Retos`: cajas `content-box-yellow`, tituladas Reto 1, Reto 2, etc., con la solución oculta en `<details>`.
-6. `## Libros y recursos`.
-7. `## Referencias`: fuentes usadas en la página.
-8. Fecha de la última revisión.
+5. `## Libros y recursos`.
+6. `## Referencias`: fuentes usadas en la página.
+7. Fecha de la última revisión.
 
 Las notas van en cajas `content-box-gray`. Las figuras se hacen en R y muestran su código. Los ejes de cada gráfico deben contener todas las barras y datos. Cada libro citado lleva un enlace, y cada página incluye libros descargables desde su fuente oficial.
 
 ## Contenido
 
-- `index.Rmd`: portada con el contenido de la unidad.
+- `index.Rmd`: portada con el contenido del curso.
 - `recurso100.Rmd` a `recurso107.Rmd`: Software R.
 - `recurso200.Rmd`: página Conceptos básicos.
 - `recurso201.Rmd`: página Tablas de frecuencia.
@@ -44,7 +43,6 @@ Las notas van en cajas `content-box-gray`. Las figuras se hacen en R y muestran 
 - `recurso401.Rmd`: página ¿Cómo organizar los datos?
 - `recurso402.Rmd`: página ¿Cómo tratar los datos faltantes?
 - `recurso403.Rmd`: página ¿Cómo transformar variables?
-- `recurso50a.Rmd`, `recurso51a.Rmd` y `recurso52a.Rmd`: Casos e informe, con el texto del sitio original en el formato del proyecto.
 - `recurso60a.Rmd`: Referencias.
 - `data/ejemplos/`: archivos de ejemplo para importar.
 - `img/`: imágenes.

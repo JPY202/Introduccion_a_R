@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Cómo graficar una variable numérica?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Cómo
 graficar una variable numérica?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -896,117 +876,6 @@ alturas</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-probar-anchos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Probar
-anchos</strong></span></h3>
-<p>Haga un histograma de la edad de todos los corredores con intervalos
-de 5 años. Fije los ejes para que contengan todas las barras y describa
-la forma.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>range(CarreraLuz22$edad)</code></pre>
-<pre><code>[1] 15 76</code></pre>
-<pre class="r"><code>ggplot(CarreraLuz22, aes(x = edad)) +
-  geom_histogram(breaks = seq(10, 80, 5), fill = &quot;#034A94&quot;, color = &quot;white&quot;) +
-  scale_x_continuous(limits = c(10, 80), breaks = seq(10, 80, 10), expand = c(0, 0)) +
-  scale_y_continuous(limits = c(0, 500), breaks = seq(0, 500, 100), expand = c(0, 0)) +
-  labs(x = &quot;Edad (años)&quot;, y = &quot;Número de corredores&quot;) +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso303_files/figure-html/fig-reto1-1.png" alt="Histograma de la edad, con mayor frecuencia entre 30 y 35 años y cola hacia las edades altas" width="100%" />
-<p class="caption">
-Edad de los corredores
-</p>
-</div>
-<p>La distribución tiene su pico entre 30 y 35 años, y una cola hacia
-las edades altas. Es asimétrica a la derecha.</p>
-</details>
-</div>
-<div id="reto-2.-comparar-grupos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Comparar
-grupos</strong></span></h3>
-<p>Compare la edad de hombres y mujeres con un gráfico de cajas. ¿Qué
-grupo tiene la mediana más alta?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>ggplot(CarreraLuz22, aes(x = edad, y = sex)) +
-  geom_boxplot(fill = &quot;#D8ECF7&quot;, color = &quot;#034A94&quot;) +
-  scale_x_continuous(limits = c(10, 80), breaks = seq(10, 80, 10), expand = c(0, 0)) +
-  labs(x = &quot;Edad (años)&quot;, y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso303_files/figure-html/fig-reto2-1.png" alt="Dos cajas horizontales: la mediana de los hombres es 37 años y la de las mujeres 34" width="100%" />
-<p class="caption">
-Edad de los corredores por sexo
-</p>
-</div>
-<pre class="r"><code>tapply(CarreraLuz22$edad, CarreraLuz22$sex, median)</code></pre>
-<pre><code>Hombre  Mujer 
-    37     34 </code></pre>
-<p>Los hombres tienen la mediana más alta, con 37 años frente a 34.</p>
-</details>
-</div>
-<div id="reto-3.-qué-zona-varía-más"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. ¿Qué zona varía
-más?</strong></span></h3>
-<p>Haga un gráfico de cajas del precio de las viviendas por zona,
-ordenado por la mediana. ¿Qué zona parece tener mayor dispersión en el
-50 % central? Compruébelo con el rango intercuartílico.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>viviendas &lt;- subset(vivienda_faltantes, !is.na(preciom) &amp; !is.na(zona))
-
-ggplot(viviendas, aes(x = preciom, y = reorder(zona, preciom, median))) +
-  geom_boxplot(fill = &quot;#D8ECF7&quot;, color = &quot;#034A94&quot;) +
-  scale_x_continuous(limits = c(0, 2000), breaks = seq(0, 2000, 500), expand = c(0, 0)) +
-  labs(x = &quot;Precio (millones de pesos)&quot;, y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso303_files/figure-html/fig-reto3-1.png" alt="Gráfico de cajas horizontal por zona; la Zona Oeste tiene la mediana más alta y la caja más ancha" width="100%" />
-<p class="caption">
-Precio de las viviendas por zona
-</p>
-</div>
-<pre class="r"><code>tapply(viviendas$preciom, viviendas$zona, IQR)</code></pre>
-<pre><code> Zona Centro   Zona Norte   Zona Oeste Zona Oriente     Zona Sur 
-       172.5        270.0        505.5        145.0        298.0 </code></pre>
-<p>La caja más ancha es la de la Zona Oeste, que tiene el rango
-intercuartílico más alto, con 505.5 millones.</p>
-</details>
-</div>
-<div id="reto-4.-qué-gráfico-elegiría"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. ¿Qué gráfico
-elegiría?</strong></span></h3>
-<p>Indique qué gráfico usaría en cada caso: 8000 precios de viviendas;
-los tiempos de cinco categorías de corredores; los tiempos de dos grupos
-cuya forma se quiere comparar.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Histograma para los precios, porque hay muchos datos y una sola
-variable. Cajas para las categorías, porque se comparan varios grupos.
-Curvas de densidad para los dos grupos, porque se superponen con
-facilidad.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

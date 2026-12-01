@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Paquetes en R</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>Paquetes en R</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -1084,9 +1064,8 @@ library(tidyverse)               # activa los paquetes principales</code></pre>
 <code>haven</code> para SPSS, Stata y SAS, se instalan con el tidyverse,
 pero cada uno se carga con su propio <code>library()</code>.</p>
 </div>
-<div id="paquetes-que-se-usan-en-esta-unidad" class="section level3">
-<h3><span style="color:#034a94"><strong>Paquetes que se usan en esta
-unidad</strong></span></h3>
+<div id="paquetes-que-se-usan-en-este-curso" class="section level3">
+<h3><span style="color:#034a94"><strong>Paquetes que se usan en este curso</strong></span></h3>
 <table>
 <colgroup>
 <col width="17%" />
@@ -1228,93 +1207,6 @@ instalar</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-qué-falta" class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. ¿Qué
-falta?</strong></span></h3>
-<p>Un estudiante abre <strong>RStudio</strong> y ejecuta el siguiente
-código. Obtiene el error <code>could not find function "ggplot"</code>,
-aunque ayer el código funcionó. ¿Qué pasó y cómo se corrige?</p>
-<pre class="r"><code>ggplot(iris, aes(Sepal.Length, Petal.Length)) + geom_point()</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>El paquete sigue instalado, pero la sesión es nueva y no se ha
-cargado. Se debe agregar <code>library(ggplot2)</code> al inicio del
-script. No hace falta instalarlo de nuevo.</p>
-</details>
-</div>
-<div id="reto-2.-corrija-las-instrucciones"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Corrija las
-instrucciones</strong></span></h3>
-<p>Encuentre el error en cada línea.</p>
-<pre class="r"><code>install.packages(ggplot2)
-install.packages(install.packages(&quot;dplyr&quot;))
-library(update.packages())
-library(GGPLOT2)</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>install.packages(&quot;ggplot2&quot;)    # faltaban las comillas
-install.packages(&quot;dplyr&quot;)      # estaba repetida la función
-update.packages()             # no va dentro de library()
-library(ggplot2)               # R distingue mayúsculas de minúsculas</code></pre>
-</details>
-</div>
-<div id="reto-3.-el-filtro-que-no-filtra"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. El filtro que no
-filtra</strong></span></h3>
-<p>Sin cargar ningún paquete adicional, una persona ejecuta
-<code>filter(iris, Species == "setosa")</code> y obtiene un error. ¿Qué
-función se está usando realmente? ¿Cómo se soluciona?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Se está usando <code>stats::filter()</code>, que sirve para series de
-tiempo. Hay que usar la de <code>dplyr</code>, con
-<code>library(dplyr)</code> o escribiendo el nombre del paquete:</p>
-<pre class="r"><code>head(dplyr::filter(iris, Species == &quot;setosa&quot;), 2)</code></pre>
-<pre><code>  Sepal.Length Sepal.Width Petal.Length Petal.Width Species
-1          5.1         3.5          1.4         0.2  setosa
-2          4.9         3.0          1.4         0.2  setosa</code></pre>
-</details>
-</div>
-<div id="reto-4.-conozca-el-paquete-del-curso"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. Conozca el paquete del
-curso</strong></span></h3>
-<p>Instale <code>paqueteMETODOS</code>. Calcule cuántas personas de la
-categoría <code>4. Veteranos B</code> hay en <code>CarreraLuz22</code> y
-su tiempo promedio en minutos. Después use <code>sizep()</code> para
-hallar el tamaño de muestra que estima una proporción con 95 % de
-confianza, <code>p = 0.5</code> y error de 0.05.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>library(paqueteMETODOS)
-library(dplyr)
-
-data(&quot;CarreraLuz22&quot;)
-
-CarreraLuz22 |&gt;
-  filter(categoria == &quot;4. Veteranos B&quot;) |&gt;
-  summarise(personas = n(), promedio = mean(timerun / 60))
-
-sizep(1.96, 0.5, 0.05)</code></pre>
-<p>Son 227 personas, con un promedio de 64.5 minutos, y
-<code>sizep()</code> da 384.16, por lo que se necesitan 385. El tamaño
-de muestra se redondea hacia arriba.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

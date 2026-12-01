@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Indicadores estadísticos</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>Indicadores estadísticos</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -811,85 +791,6 @@ aclararlo</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-clasifique-los-indicadores"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Clasifique los
-indicadores</strong></span></h3>
-<p>Indique si cada indicador es de centro, posición, dispersión o forma:
-mediana, percentil 90, rango intercuartílico, asimetría, moda y
-coeficiente de variación.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<ul>
-<li><strong>Centro:</strong> mediana y moda.</li>
-<li><strong>Posición:</strong> percentil 90. La mediana también es una
-posición, porque es el percentil 50.</li>
-<li><strong>Dispersión:</strong> rango intercuartílico y coeficiente de
-variación.</li>
-<li><strong>Forma:</strong> asimetría.</li>
-</ul>
-</details>
-</div>
-<div id="reto-2.-lea-un-resultado"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Lea un
-resultado</strong></span></h3>
-<p>Un artículo informa que la edad de 1,099 pacientes tuvo una mediana
-de 47 años, con rango intercuartílico de 35 a 58. ¿Qué significan esas
-cifras?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>La mitad de los pacientes tiene 47 años o menos. Cerca del 25 % tiene
-35 años o menos, cerca del 25 % tiene 58 años o más, y la mitad central
-está entre 35 y 58 años.</p>
-</details>
-</div>
-<div id="reto-3.-media-o-mediana"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. ¿Media o
-mediana?</strong></span></h3>
-<p>Suponga que cinco personas ganan 1.2, 1.3, 1.5, 1.8 y 30 millones de
-pesos al mes. Calcule la media y la mediana. ¿Cuál describe mejor a un
-ingreso típico?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>ingresos &lt;- c(1.2, 1.3, 1.5, 1.8, 30)
-
-c(media = mean(ingresos), mediana = median(ingresos))</code></pre>
-<pre><code>  media mediana 
-   7.16    1.50 </code></pre>
-<p>La mediana describe mejor un ingreso típico, porque un solo ingreso
-muy alto eleva la media por encima de lo que ganan los otros cuatro.</p>
-</details>
-</div>
-<div id="reto-4.-reporte-por-grupos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. Reporte por
-grupos</strong></span></h3>
-<p>Con <code>CarreraLuz22</code>, calcule la media y la desviación
-estándar del tiempo en minutos para hombres y mujeres. Escríbalas en el
-formato media (DE).</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>medias &lt;- tapply(tiempo, CarreraLuz22$sex, mean)
-desviaciones &lt;- tapply(tiempo, CarreraLuz22$sex, sd)
-
-paste0(names(medias), &quot;: &quot;, round(medias, 1), &quot; (&quot;, round(desviaciones, 1), &quot;)&quot;)</code></pre>
-<pre><code>[1] &quot;Hombre: 62 (12.3)&quot;  &quot;Mujer: 70.4 (11.7)&quot;</code></pre>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Cómo graficar relaciones y cambios en el tiempo?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Cómo
 graficar relaciones y cambios en el tiempo?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -718,110 +698,6 @@ numérica</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-qué-patrón-ve"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. ¿Qué patrón
-ve?</strong></span></h3>
-<p>Haga un gráfico de dispersión de la edad y el tiempo de carrera, en
-minutos, de las mujeres. Describa el patrón.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>corredoras &lt;- subset(CarreraLuz22, sex == &quot;Mujer&quot;)
-corredoras$minutos &lt;- corredoras$timerun / 60
-
-ggplot(corredoras, aes(x = edad, y = minutos)) +
-  geom_point(color = &quot;#034A94&quot;, alpha = 0.4) +
-  scale_x_continuous(limits = c(10, 80), breaks = seq(10, 80, 10), expand = c(0, 0)) +
-  scale_y_continuous(limits = c(30, 120), breaks = seq(30, 120, 15), expand = c(0, 0)) +
-  labs(x = &quot;Edad (años)&quot;, y = &quot;Tiempo (minutos)&quot;) +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso304_files/figure-html/fig-reto1-1.png" alt="Nube de puntos sin forma clara" width="100%" />
-<p class="caption">
-Edad y tiempo de las corredoras
-</p>
-</div>
-<p>La nube no tiene una dirección clara: en casi todas las edades hay
-tiempos altos y bajos.</p>
-</details>
-</div>
-<div id="reto-2.-identificar-los-elementos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Identificar los
-elementos</strong></span></h3>
-<p>Observe la figura de la variación anual del IPC. Indique cuál es el
-eje de valores, cuál es el eje de conceptos y cuál es la fuente. ¿Por
-qué esta figura no necesita leyenda?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>El eje de valores es el vertical, con la variación anual en
-porcentaje. El eje de conceptos es el horizontal, con los años. La
-fuente es el DANE. No necesita leyenda porque solo tiene una línea.</p>
-</details>
-</div>
-<div id="reto-3.-niveles-de-lectura"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Niveles de
-lectura</strong></span></h3>
-<p>Con la figura de la variación anual del IPC, escriba una frase para
-cada <a href="recurso300.html">nivel de lectura</a>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Estas son respuestas posibles:</p>
-<ul>
-<li><strong>Leer entre los datos:</strong> en 2022 la variación anual
-fue de 13.12 %.</li>
-<li><strong>Leer dentro de los datos:</strong> entre 2020 y 2022 la
-variación aumentó en 11.51 puntos porcentuales.</li>
-<li><strong>Leer más allá de los datos:</strong> la figura no permite
-saber el valor de 2026; para estimarlo se necesitaría más
-información.</li>
-<li><strong>Leer detrás de los datos:</strong> ¿cómo calcula el DANE el
-IPC, y qué ciudades y productos incluye?</li>
-</ul>
-</details>
-</div>
-<div id="reto-4.-una-parte-de-la-serie"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. Una parte de la
-serie</strong></span></h3>
-<p>Con la tabla <code>inflacion</code>, grafique solo los años de 2019 a
-2025. Marque con una etiqueta el valor máximo.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>reciente &lt;- subset(inflacion, anio &gt;= 2019)
-maximo &lt;- subset(reciente, variacion == max(variacion))
-
-ggplot(reciente, aes(x = anio, y = variacion)) +
-  geom_line(color = &quot;#034A94&quot;, linewidth = 1) +
-  geom_point(color = &quot;#034A94&quot;, size = 2.5) +
-  geom_text(data = maximo, aes(label = variacion), vjust = -1, size = 4.8) +
-  scale_x_continuous(breaks = 2019:2025) +
-  scale_y_continuous(limits = c(0, 15), breaks = seq(0, 15, 3), expand = c(0, 0)) +
-  labs(x = &quot;Año&quot;, y = &quot;Variación anual (%)&quot;) +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.minor.x = element_blank(), plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso304_files/figure-html/fig-reto4-1.png" alt="Línea de 2019 a 2025 con el máximo marcado en 13.12 por ciento en 2022" width="100%" />
-<p class="caption">
-Variación anual del IPC, 2019 a 2025. Fuente: DANE
-</p>
-</div>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

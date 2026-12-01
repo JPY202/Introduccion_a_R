@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Introducción a R</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>Introducción a R</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -509,9 +489,8 @@ un archivo RMarkdown que genere una salida en formato HTML.</li>
 <li>A lo largo de las siguientes secciones, se irán incorporando
 gradualmente los elementos necesarios conforme se avance en la
 temática.</li>
-<li>En el apartado de Referencias de esta unidad se incluye bibliografía
-complementaria que servirá de apoyo para la elaboración de los informes
-requeridos en el desarrollo de esta unidad.</li>
+<li>En el apartado de Referencias se incluye bibliografía
+complementaria.</li>
 </ul>
 </div>
 <p><br/></p>
@@ -786,71 +765,6 @@ cargado</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-dónde-se-hace"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. ¿Dónde se
-hace?</strong></span></h3>
-<p>Indique en qué panel o pestaña de <strong>RStudio</strong> se hace
-cada tarea:</p>
-<ul>
-<li>Ver los objetos creados en la sesión.</li>
-<li>Escribir y guardar un script.</li>
-<li>Instalar un paquete sin escribir código.</li>
-<li>Consultar cómo funciona una función.</li>
-</ul>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Los objetos se ven en <strong>Environment</strong>, el script se
-escribe en <strong>Source</strong>, los paquetes se instalan en
-<strong>Packages</strong> y la documentación se consulta en
-<strong>Help</strong>.</p>
-</details>
-</div>
-<div id="reto-2.-corrija-las-instrucciones"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Corrija las
-instrucciones</strong></span></h3>
-<p>Cada línea tiene un error. Corríjala.</p>
-<pre class="r"><code>Mean(c(1, 2, 3))
-x &lt;- 3,5
-help(lm</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>mean(c(1, 2, 3))    # R distingue mayúsculas de minúsculas
-x &lt;- 3.5            # el separador decimal es el punto
-help(lm)            # faltaba cerrar el paréntesis</code></pre>
-</details>
-</div>
-<div id="reto-3.-use-la-ayuda"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Use la
-ayuda</strong></span></h3>
-<p>Ejecute <code>?mean</code> y averigüe qué hace el argumento
-<code>trim</code>. ¿Qué resultado da
-<code>mean(c(1, 2, 3, 100), trim = 0.25)</code>? ¿Por qué es tan
-distinto de la media sin ese argumento?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p><code>trim</code> indica la fracción de observaciones que se elimina
-en cada extremo antes de calcular la media. Aquí se quitan el 1 y el
-100:</p>
-<pre class="r"><code>mean(c(1, 2, 3, 100), trim = 0.25)</code></pre>
-<pre><code>[1] 2.5</code></pre>
-<pre class="r"><code>mean(c(1, 2, 3, 100))</code></pre>
-<pre><code>[1] 26.5</code></pre>
-<p>La media sin ese argumento se ve afectada por el valor 100.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

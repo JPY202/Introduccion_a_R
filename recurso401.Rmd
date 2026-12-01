@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Cómo organizar los datos?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -272,92 +271,6 @@ Un atípico no es un error automático. Hay que revisar si es un error de digita
 | Se borran unidades distintas que tienen los mismos valores | Se buscaron duplicados solo por contenido           | Revisar también el identificador                   |
 | Un identificador repetido queda sin revisar                | Se usó solo `distinct()`, que no compara la llave   | Buscar también con `duplicated()` sobre la llave   |
 | No se sabe cuál fila conservar                             | El mismo identificador tiene valores distintos      | Volver a la fuente y reportar la inconsistencia    |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Cambiar el formato**</span>
-
-Calcule la mediana del precio por zona y estrato, y preséntela en formato ancho, con una columna por estrato.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-por_estrato <- aggregate(preciom ~ zona + estrato, data = viviendas, FUN = median)
-pivot_wider(por_estrato, names_from = estrato, values_from = preciom)
-```
-
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Comprobar una unión**</span>
-
-Una con `full_join()` las tablas `a` y `b`. ¿Cuántas filas tiene el resultado? ¿Cuántas tienen `NA` en `preciom`?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-completa <- full_join(a, b, by = "id")
-nrow(completa)
-sum(is.na(completa$preciom))
-```
-
-Son 8 filas, y 2 no tienen precio, porque esas viviendas solo están en `a`.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. ¿Quiénes faltan?**</span>
-
-Use `anti_join()` para encontrar las viviendas de `b` que no están en `a`.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-anti_join(b, a, by = "id")
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Duplicados en una encuesta**</span>
-
-Una encuesta registró a seis personas. Busque los duplicados por identificador y por contenido. ¿Qué filas quitaría, cuáles conservaría y cuál revisaría?
-
-```{r}
-encuesta <- data.frame(
-  id    = c(101, 102, 103, 102, 104, 105),
-  sexo  = c("Mujer", "Hombre", "Mujer", "Hombre", "Mujer", "Hombre"),
-  edad  = c(22, 35, 22, 35, 40, 35),
-  nota  = c(4, 3, 4, 3, 5, 2)
-)
-```
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-encuesta[duplicated(encuesta$id) | duplicated(encuesta$id, fromLast = TRUE), ]
-
-sin_id <- select(encuesta, -id)
-encuesta[duplicated(sin_id) | duplicated(sin_id, fromLast = TRUE), ]
-
-distinct(encuesta)
-```
-
-La persona 102 aparece dos veces con los mismos valores: se quita una copia. Las personas 101 y 103 tienen los mismos valores, pero distinto identificador: se conservan, porque pueden ser dos personas distintas. No hay identificadores repetidos con valores distintos, así que no hay nada que revisar en la fuente.
-
-</details>
-</div>
 
 <br/>
 

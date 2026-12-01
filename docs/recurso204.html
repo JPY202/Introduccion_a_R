@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Indicadores de posición</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>Indicadores de posición</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -1088,97 +1068,6 @@ menos</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-calcule-a-mano"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Calcule a
-mano</strong></span></h3>
-<p>Con los datos 12, 15, 18, 20, 25, 30, 41 y 50, calcule <span
-class="math inline">\(Q_1\)</span> con la fórmula y compruébelo con
-<code>quantile()</code>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p><span class="math inline">\(h = (8 - 1)(0.25) + 1 = 2.75\)</span>. Se
-interpola entre el segundo y el tercer dato: <span
-class="math inline">\(15 + 0.75(18 - 15) = 17.25\)</span>.</p>
-<pre class="r"><code>quantile(c(12, 15, 18, 20, 25, 30, 41, 50), 0.25)</code></pre>
-<pre><code>  25% 
-17.25 </code></pre>
-</details>
-</div>
-<div id="reto-2.-edades-de-los-atletas"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Edades de los
-atletas</strong></span></h3>
-<p>Calcule los cuartiles de <code>edad</code> en
-<code>CarreraLuz22</code> y escriba una oración con el resultado.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>quantile(CarreraLuz22$edad, c(0.25, 0.50, 0.75))</code></pre>
-<pre><code>25% 50% 75% 
- 30  36  44 </code></pre>
-<p>La edad mediana fue de 36 años, y la mitad central de los atletas
-tuvo entre 30 y 44 años.</p>
-</details>
-</div>
-<div id="reto-3.-en-qué-posición-está"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. ¿En qué posición
-está?</strong></span></h3>
-<p>Un atleta tardó 75 minutos en <code>CarreraLuz22</code>. ¿Qué
-porcentaje de los atletas tardó ese tiempo o menos?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>100 * mean(tiempo &lt;= 75)</code></pre>
-<pre><code>[1] 77.73153</code></pre>
-<p>Cerca del 78 % de los atletas tardó 75 minutos o menos.</p>
-</details>
-</div>
-<div id="reto-4.-atípicos-en-la-carrera"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. Atípicos en la
-carrera</strong></span></h3>
-<p>Aplique la regla de 1.5 veces el rango intercuartílico a los tiempos
-de la carrera. ¿Cuántos atletas quedan por encima del límite
-superior?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>Q &lt;- quantile(tiempo, c(0.25, 0.75))
-limite &lt;- Q[2] + 1.5 * IQR(tiempo)
-
-limite</code></pre>
-<pre><code>   75% 
-98.625 </code></pre>
-<pre class="r"><code>sum(tiempo &gt; limite)</code></pre>
-<pre><code>[1] 22</code></pre>
-</details>
-</div>
-<div id="reto-5.-mejore-la-redacción"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 5. Mejore la
-redacción</strong></span></h3>
-<p>Reescriba este texto para un informe: <em>Q1 es 56.35. Q2 es 63.51.
-Q3 es 73.26. Unidad: minutos.</em></p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Una redacción posible es: <em>El tiempo mediano fue de 63.5 minutos,
-y la mitad central de los atletas tardó entre 56.4 y 73.3
-minutos.</em></p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

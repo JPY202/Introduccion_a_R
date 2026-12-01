@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Qué son las funciones apply, lapply y sapply?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Qué
 son las funciones apply, lapply y sapply?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -872,8 +852,7 @@ href="https://purrr.tidyverse.org/"><code>purrr</code></a> ofrece una
 alternativa a esta familia. Su función <code>map()</code> trabaja como
 <code>lapply()</code>, y variantes como <code>map_dbl()</code>
 garantizan el tipo de resultado, como <code>vapply()</code>. Puede ser
-útil si se trabaja con el <em>tidyverse</em>, pero no se requiere en
-esta unidad.</p>
+útil si se trabaja con el <em>tidyverse</em>, pero no se requiere en este curso.</p>
 <p><br/></p>
 </div>
 <div id="errores-frecuentes" class="section level2">
@@ -919,57 +898,6 @@ columnas</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-por-filas-y-por-columnas"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Por filas y por
-columnas</strong></span></h3>
-<p>Con <code>m &lt;- matrix(1:12, nrow = 3)</code>, calcule el máximo de
-cada fila y la media de cada columna.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>m &lt;- matrix(1:12, nrow = 3)
-apply(m, MARGIN = 1, FUN = max)</code></pre>
-<pre><code>[1] 10 11 12</code></pre>
-<pre class="r"><code>apply(m, MARGIN = 2, FUN = mean)</code></pre>
-<pre><code>[1]  2  5  8 11</code></pre>
-</details>
-</div>
-<div id="reto-2.-lapply-o-sapply"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. lapply o
-sapply</strong></span></h3>
-<p>Calcule la mediana de las cuatro columnas numéricas de
-<code>iris</code> con <code>lapply()</code> y con <code>sapply()</code>.
-¿En qué se diferencian los resultados?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>lapply(iris[, 1:4], median)</code></pre>
-<pre><code>$Sepal.Length
-[1] 5.8
-
-$Sepal.Width
-[1] 3
-
-$Petal.Length
-[1] 4.35
-
-$Petal.Width
-[1] 1.3</code></pre>
-<pre class="r"><code>sapply(iris[, 1:4], median)</code></pre>
-<pre><code>Sepal.Length  Sepal.Width Petal.Length  Petal.Width 
-        5.80         3.00         4.35         1.30 </code></pre>
-<p><code>lapply()</code> devuelve una lista, y <code>sapply()</code> la
-simplifica a un vector.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

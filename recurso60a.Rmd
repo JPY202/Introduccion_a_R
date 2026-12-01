@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Referencias**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: no
@@ -14,7 +13,7 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, comment = N
 
 <br/>
 
-Estas son las referencias generales de la unidad. Cada página tiene, además, sus propias referencias y libros recomendados.
+Estas son las referencias generales del curso. Cada página tiene, además, sus propias referencias y libros recomendados.
 
 - Anderson, D. R. (2013). *Modern business statistics with Microsoft Excel* (5.ª ed.). Cengage Learning.
 - Fisher, R. A. (1959). *Statistical methods and scientific inference*. Oliver and Boyd.

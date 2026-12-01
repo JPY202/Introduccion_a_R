@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **IA en RStudio**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -203,105 +202,6 @@ La responsabilidad del trabajo sigue siendo de quien lo entrega. La guía de la 
 | `could not find function`                      | Falta cargar el paquete o la función no existe         | Revisar `library()` y la documentación           |
 | `unused argument`                              | La IA usó un argumento que la función no tiene         | Revisar la función con `?función`                |
 | El código funciona, pero el resultado es absurdo | La petición no era clara o el método es inadecuado   | Revisar la petición, las variables y el método   |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Mejore la petición**</span>
-
-Reescriba esta petición para que sea clara: *Haz una tabla de los carros*. Quiere obtener, con la base `mtcars`, la media de `mpg` por número de cilindros.
-
-<details>
-<summary>Ver solución</summary>
-
-Una versión posible es: *Con la base `mtcars` de R, crea una tabla con la media de `mpg` según `cyl`. Usa `aggregate()`, redondea a dos decimales y muéstrala con `knitr::kable()`.*
-
-```{r}
-tabla <- aggregate(mpg ~ cyl, data = mtcars, FUN = mean)
-knitr::kable(tabla, digits = 2)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. El dato faltante**</span>
-
-Suponga que, para obtener la media de `ventas`, una herramienta propone el siguiente código. Se ejecuta sin errores. ¿Es correcto?
-
-```{r}
-ventas <- c(120, 85, NA, 240, 60)
-ventas[is.na(ventas)] <- 0
-mean(ventas)
-```
-
-<details>
-<summary>Ver solución</summary>
-
-No es correcto. Un dato faltante no significa que la venta fue cero, y ese reemplazo baja la media. Lo adecuado es excluirlo, salvo que se sepa que el valor era cero:
-
-```{r}
-ventas <- c(120, 85, NA, 240, 60)
-mean(ventas, na.rm = TRUE)
-```
-
-La media pasa de 101 a 126.25. Además, conviene informar que hay un dato faltante.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. El método equivocado**</span>
-
-La base `sleep` contiene el aumento en horas de sueño de 10 pacientes con dos medicamentos. La variable `ID` identifica al paciente. Una herramienta propone el siguiente código y concluye que no hay diferencia, porque el valor p es mayor que 0.05. Revise `sleep` y `?sleep`. ¿Qué está mal?
-
-```{r}
-t.test(extra ~ group, data = sleep)$p.value
-```
-
-<details>
-<summary>Ver solución</summary>
-
-El código trata los datos como dos grupos independientes, pero son 10 pacientes medidos dos veces. Es un diseño pareado:
-
-```{r}
-extra1 <- sleep$extra[sleep$group == 1]
-extra2 <- sleep$extra[sleep$group == 2]
-
-t.test(extra2, extra1, paired = TRUE)$p.value
-```
-
-Con la prueba pareada, el valor p es cercano a 0.003 y la diferencia media es de 1.58 horas. La conclusión cambia. Los dos códigos se ejecutan sin errores: lo que los distingue es el diseño del estudio.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. ¿Qué se puede compartir?**</span>
-
-Debe analizar una base de pacientes con las columnas `nombre`, `cedula`, `edad`, `diagnostico` y `costo`, y quiere pedir ayuda a una herramienta externa para hacer un gráfico. ¿Cómo lo haría sin exponer esa información?
-
-<details>
-<summary>Ver solución</summary>
-
-No se debe enviar la base. Se puede describir solo su estructura o crear una base simulada con las mismas columnas. Las funciones se prueban en los datos simulados y después se ejecutan localmente con los datos reales.
-
-```{r}
-set.seed(1)
-simulada <- data.frame(
-  edad = sample(18:80, 5),
-  diagnostico = sample(c("A", "B"), 5, replace = TRUE),
-  costo = round(runif(5, 100, 500))
-)
-str(simulada)
-```
-
-También hay que confirmar si las reglas de la institución permiten usar la herramienta.
-
-</details>
-</div>
 
 <br/>
 

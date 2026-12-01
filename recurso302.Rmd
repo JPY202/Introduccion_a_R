@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Cómo graficar variables categóricas?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -284,107 +283,6 @@ ggplot(por_estrato, aes(x = estrato, y = porcentaje)) +
 | Una torta con muchos sectores no se entiende   | Hay demasiadas categorías, o son parecidas             | Agrupar en Otras, o usar barras                  |
 | `tapply()` da `NA` al calcular una proporción  | La variable tiene datos faltantes                      | Usar `tapply(x, g, mean, na.rm = TRUE)` y reportar los faltantes |
 | Un grupo con pocos datos tiene un porcentaje extremo | El porcentaje se calculó con pocas unidades      | Reportar el número de unidades de cada grupo     |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. ¿Qué orden lleva?**</span>
-
-Indique en qué orden pondría las barras de estas variables: nacionalidad, estrato, número de habitaciones y tipo de vivienda.
-
-<details>
-<summary>Ver solución</summary>
-
-La nacionalidad y el tipo de vivienda son nominales, así que van de mayor a menor frecuencia. El estrato es ordinal y el número de habitaciones es cuantitativo discreto, así que conservan su orden de menor a mayor.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Una escala de evaluación**</span>
-
-En la evaluación de un proceso de inducción, las respuestas fueron: Muy regular 5, Regular 13, Bueno 30, Muy bueno 52 y Excelente 35. Haga un gráfico de barras en porcentaje, con las categorías en el orden de la escala, e interprételo.
-
-<details>
-<summary>Ver solución</summary>
-
-La función `factor()` con `levels` fija el orden de las categorías.
-
-```{r fig-reto2, fig.width=8, fig.height=4.2, fig.cap="Resultados de la evaluación", fig.alt="Barras en el orden de la escala: Muy regular 3.7 por ciento, Regular 9.6, Bueno 22.2, Muy bueno 38.5 y Excelente 25.9", out.width="100%"}
-escala <- c("Muy regular", "Regular", "Bueno", "Muy bueno", "Excelente")
-evaluacion <- data.frame(
-  respuesta = factor(escala, levels = escala),
-  frecuencia = c(5, 13, 30, 52, 35)
-)
-evaluacion$porcentaje <- round(100 * evaluacion$frecuencia / sum(evaluacion$frecuencia), 1)
-
-ggplot(evaluacion, aes(x = respuesta, y = porcentaje)) +
-  geom_col(fill = "#034A94", width = 0.7) +
-  geom_text(aes(label = paste0(porcentaje, " %")), vjust = -0.5, size = 4.8) +
-  scale_y_continuous(limits = c(0, 50), breaks = seq(0, 50, 10), expand = c(0, 0)) +
-  labs(x = NULL, y = "Porcentaje de respuestas") +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.x = element_blank(), plot.margin = margin(10, 20, 5, 5))
-```
-
-La respuesta más frecuente fue Muy bueno, con 38.5 %. Sumadas, Muy bueno y Excelente llegan a 64.4 %.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Agrupar en Otras**</span>
-
-Con la variable `origen` de `CarreraLuz22`, deje Cali, Jamundi y Palmira, y agrupe los demás lugares en Otras. Antes quite las tildes. Calcule los porcentajes y diga si se cumplen las condiciones para usar una torta.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-origen <- chartr("áéíóú", "aeiou", CarreraLuz22$origen)
-grupo <- ifelse(origen %in% c("Cali", "Jamundi", "Palmira"), origen, "Otras")
-round(100 * prop.table(table(grupo)), 1)
-```
-
-Se cumplen: son cuatro categorías, el total es el número de corredores y Cali domina con claridad.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. ¿Quién es el 100 %?**</span>
-
-Haga un gráfico de barras apiladas del porcentaje de hombres y mujeres dentro de cada categoría de corredor. ¿En qué categoría es menor la participación de las mujeres?
-
-<details>
-<summary>Ver solución</summary>
-
-Aquí el 100 % es cada categoría, por lo que se usa `margin = 2`.
-
-```{r fig-reto4, fig.width=8.5, fig.height=4.4, fig.cap="Composición por sexo de cada categoría", fig.alt="Barras apiladas horizontales al 100 por ciento; las mujeres son 42.6 por ciento en Abierta y 21.6 en Veteranos C", out.width="100%"}
-por_categoria <- as.data.frame(100 * prop.table(sexo_categoria, margin = 2))
-names(por_categoria) <- c("sexo", "categoria", "porcentaje")
-
-ggplot(por_categoria, aes(x = porcentaje, y = categoria, fill = sexo)) +
-  geom_col(position = position_stack(reverse = TRUE), color = "white", width = 0.75) +
-  geom_text(aes(label = round(porcentaje, 1)),
-            position = position_stack(vjust = 0.5, reverse = TRUE),
-            color = "white", size = 4.2) +
-  scale_fill_manual(values = c("Hombre" = "#0072B2", "Mujer" = "#D55E00")) +
-  scale_x_continuous(breaks = seq(0, 100, 20), expand = c(0, 0)) +
-  scale_y_discrete(limits = rev) +
-  labs(x = "Porcentaje dentro de la categoría", y = NULL, fill = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.y = element_blank(), legend.position = "top",
-        plot.margin = margin(10, 20, 5, 5))
-```
-
-La participación de las mujeres es menor en Veteranos C, con 21.6 %.
-
-</details>
-</div>
 
 <br/>
 

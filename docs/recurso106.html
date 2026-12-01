@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Cómo crear funciones en R?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Cómo
 crear funciones en R?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -635,48 +615,6 @@ final</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-una-función-sencilla"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Una función
-sencilla</strong></span></h3>
-<p>Cree una función llamada <code>rango_vector</code> que reciba un
-vector y devuelva la diferencia entre su máximo y su mínimo. Pruébela
-con <code>c(4, 9, 2, 7)</code>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>rango_vector &lt;- function(x) {
-  resultado &lt;- max(x) - min(x)
-  return(resultado)
-}
-
-rango_vector(c(4, 9, 2, 7))</code></pre>
-<pre><code>[1] 7</code></pre>
-</details>
-</div>
-<div id="reto-2.-coeficiente-de-variación"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Coeficiente de
-variación</strong></span></h3>
-<p>Cree una función que calcule el coeficiente de variación de un vector
-en porcentaje, y aplíquela a <code>iris$Sepal.Length</code>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>coef_variacion &lt;- function(x) {
-  return(100 * sd(x) / mean(x))
-}
-
-round(coef_variacion(iris$Sepal.Length), 1)</code></pre>
-<pre><code>[1] 14.2</code></pre>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

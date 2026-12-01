@@ -5,7 +5,7 @@ include: ["data"]
 navbar:
   title: " "
   left:
-    - text: "Métodos"
+    - text: "Inicio"
       icon: fa-home
       href: index.html
     - text: "Software R"
@@ -73,13 +73,5 @@ navbar:
           href: recurso402.html
         - text: "Transformar variables"
           href: recurso403.html
-    - text: "Casos e informe"
-      menu:
-        - text: "Caso 1"
-          href: recurso50a.html
-        - text: "Caso 2"
-          href: recurso51a.html
-        - text: "¿Cómo escribir un informe?"
-          href: recurso52a.html
     - text: "Referencias"
       href: recurso60a.html

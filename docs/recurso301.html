@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Qué tipos de gráficos existen?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Qué
 tipos de gráficos existen?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -838,7 +818,7 @@ href="recurso303.html">Variable numérica</a></td>
 </tr>
 <tr class="even">
 <td align="left">Cuantitativa y cuantitativa</td>
-<td align="left">En esta unidad, ninguno</td>
+<td align="left">En este curso, ninguno</td>
 <td align="left">Dispersión</td>
 <td align="left"><a href="recurso304.html">Relaciones y cambios en el
 tiempo</a></td>
@@ -846,8 +826,8 @@ tiempo</a></td>
 </tbody>
 </table>
 <p>La relación entre dos variables cuantitativas se mide con el
-<strong>coeficiente de correlación</strong>, que se estudia en la Unidad
-3. En esta unidad basta el gráfico de dispersión.</p>
+<strong>coeficiente de correlación</strong>, que no se estudia en este curso. Aquí basta el gráfico de
+dispersión.</p>
 <p><br/></p>
 </div>
 <div id="qué-gráficos-se-estudian-en-esta-sección"
@@ -913,67 +893,6 @@ grupo</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-del-propósito-al-gráfico"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Del propósito al
-gráfico</strong></span></h3>
-<p>Indique a qué familia de From Data to Viz pertenece cada pregunta y
-qué gráfico usaría:</p>
-<ul>
-<li>¿Qué porcentaje de corredores corresponde a cada sexo?</li>
-<li>¿Cómo se distribuye la edad de los corredores?</li>
-<li>¿La edad se relaciona con el tiempo de carrera?</li>
-</ul>
-<details>
-<summary>
-Ver solución
-</summary>
-<ul>
-<li>Parte de un todo: barras o torta, porque los porcentajes suman el
-total.</li>
-<li>Distribución: histograma, densidad o cajas, porque la edad es
-numérica.</li>
-<li>Correlación: dispersión, porque son dos variables numéricas.</li>
-</ul>
-</details>
-</div>
-<div id="reto-2.-usar-from-data-to-viz"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Usar From Data to
-Viz</strong></span></h3>
-<p>Se quiere comparar el tiempo de carrera de hombres y mujeres. Lea la
-<a href="https://www.data-to-viz.com/graph/barplot">página del gráfico
-de barras</a> y explique por qué no conviene usar una barra por sexo.
-Después haga un gráfico más adecuado e interprételo.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Cada sexo tiene muchos valores de tiempo. La página advierte que, con
-varios valores por grupo, conviene un gráfico como el de cajas o el de
-violín.</p>
-<pre class="r"><code>carrera &lt;- data.frame(sexo = CarreraLuz22$sex, minutos = CarreraLuz22$timerun / 60)
-
-ggplot(carrera, aes(x = minutos, y = sexo)) +
-  geom_boxplot(fill = &quot;#D8ECF7&quot;, color = &quot;#034A94&quot;) +
-  scale_x_continuous(limits = c(0, 180), breaks = seq(0, 180, 30), expand = c(0, 0)) +
-  labs(x = &quot;Tiempo de carrera (minutos)&quot;, y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso301_files/figure-html/fig-reto2-1.png" alt="Gráfico de cajas horizontal: la mediana de los hombres es cercana a 60 minutos y la de las mujeres cercana a 69" width="100%" />
-<p class="caption">
-Tiempo de carrera por sexo
-</p>
-</div>
-<p>Los hombres tienen una mediana cercana a 60 minutos y las mujeres
-cercana a 69 minutos.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

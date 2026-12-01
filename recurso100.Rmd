@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Introducción a R**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -31,7 +30,7 @@ knitr::include_graphics("img/logoR.png")
 
 - En esta sección se presentarán algunos conceptos fundamentales para trabajar con objetos en **R**, crear un proyecto y elaborar un archivo RMarkdown que genere una salida en formato HTML.
 - A lo largo de las siguientes secciones, se irán incorporando gradualmente los elementos necesarios conforme se avance en la temática.
-- En el apartado de Referencias de esta unidad se incluye bibliografía complementaria que servirá de apoyo para la elaboración de los informes requeridos en el desarrollo de esta unidad.
+- En el apartado de Referencias se incluye bibliografía complementaria.
 </div>
 
 <br/>
@@ -198,71 +197,6 @@ help("lm")
 | `unexpected ','`                          | Se usó coma como separador decimal             | Usar punto: `3.5`                              |
 | La consola muestra `+` y no responde      | La instrucción está incompleta                 | Completarla o presionar **Esc**                |
 | `No documentation for ...`                | El nombre de la función no existe o el paquete no está cargado | Revisar el nombre o usar `??palabra` |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. ¿Dónde se hace?**</span>
-
-Indique en qué panel o pestaña de **RStudio** se hace cada tarea:
-
-- Ver los objetos creados en la sesión.
-- Escribir y guardar un script.
-- Instalar un paquete sin escribir código.
-- Consultar cómo funciona una función.
-
-<details>
-<summary>Ver solución</summary>
-
-Los objetos se ven en **Environment**, el script se escribe en **Source**, los paquetes se instalan en **Packages** y la documentación se consulta en **Help**.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Corrija las instrucciones**</span>
-
-Cada línea tiene un error. Corríjala.
-
-```{r, eval=FALSE}
-Mean(c(1, 2, 3))
-x <- 3,5
-help(lm
-```
-
-<details>
-<summary>Ver solución</summary>
-
-```{r, eval=FALSE}
-mean(c(1, 2, 3))    # R distingue mayúsculas de minúsculas
-x <- 3.5            # el separador decimal es el punto
-help(lm)            # faltaba cerrar el paréntesis
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Use la ayuda**</span>
-
-Ejecute `?mean` y averigüe qué hace el argumento `trim`. ¿Qué resultado da `mean(c(1, 2, 3, 100), trim = 0.25)`? ¿Por qué es tan distinto de la media sin ese argumento?
-
-<details>
-<summary>Ver solución</summary>
-
-`trim` indica la fracción de observaciones que se elimina en cada extremo antes de calcular la media. Aquí se quitan el 1 y el 100:
-
-```{r}
-mean(c(1, 2, 3, 100), trim = 0.25)
-mean(c(1, 2, 3, 100))
-```
-
-La media sin ese argumento se ve afectada por el valor 100.
-
-</details>
-</div>
 
 <br/>
 

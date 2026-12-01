@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Indicadores de posición**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -357,93 +356,6 @@ Hay `r sum(precio > limite_superior, na.rm = TRUE)` viviendas con un precio supe
 | Confundir un percentil con un porcentaje       | Un percentil es un valor; el porcentaje indica cuántos datos deja por debajo | Indicar los dos: el 90 % tardó 82.5 minutos o menos |
 | Decir que un percentil alto siempre es mejor   | Depende de la variable                              | Revisar si conviene un valor alto o bajo         |
 | Eliminar los atípicos de forma automática      | Se asume que son errores                            | Revisar cada caso y reportar la decisión         |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Calcule a mano**</span>
-
-Con los datos 12, 15, 18, 20, 25, 30, 41 y 50, calcule $Q_1$ con la fórmula y compruébelo con `quantile()`.
-
-<details>
-<summary>Ver solución</summary>
-
-$h = (8 - 1)(0.25) + 1 = 2.75$. Se interpola entre el segundo y el tercer dato: $15 + 0.75(18 - 15) = 17.25$.
-
-```{r}
-quantile(c(12, 15, 18, 20, 25, 30, 41, 50), 0.25)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Edades de los atletas**</span>
-
-Calcule los cuartiles de `edad` en `CarreraLuz22` y escriba una oración con el resultado.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-quantile(CarreraLuz22$edad, c(0.25, 0.50, 0.75))
-```
-
-La edad mediana fue de 36 años, y la mitad central de los atletas tuvo entre 30 y 44 años.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. ¿En qué posición está?**</span>
-
-Un atleta tardó 75 minutos en `CarreraLuz22`. ¿Qué porcentaje de los atletas tardó ese tiempo o menos?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-100 * mean(tiempo <= 75)
-```
-
-Cerca del `r round(100 * mean(tiempo <= 75))` % de los atletas tardó 75 minutos o menos.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Atípicos en la carrera**</span>
-
-Aplique la regla de 1.5 veces el rango intercuartílico a los tiempos de la carrera. ¿Cuántos atletas quedan por encima del límite superior?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-Q <- quantile(tiempo, c(0.25, 0.75))
-limite <- Q[2] + 1.5 * IQR(tiempo)
-
-limite
-sum(tiempo > limite)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Mejore la redacción**</span>
-
-Reescriba este texto para un informe: *Q1 es 56.35. Q2 es 63.51. Q3 es 73.26. Unidad: minutos.*
-
-<details>
-<summary>Ver solución</summary>
-
-Una redacción posible es: *El tiempo mediano fue de 63.5 minutos, y la mitad central de los atletas tardó entre 56.4 y 73.3 minutos.*
-
-</details>
-</div>
 
 <br/>
 

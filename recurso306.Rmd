@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Qué hace bueno a un gráfico?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -211,68 +210,6 @@ Antes de usar un gráfico, conviene responder estas preguntas:
 | El texto del eje está girado                             | Los nombres son largos                                 | Usar barras horizontales                                     |
 | Las barras no se leen en blanco y negro                  | Los colores tienen la misma claridad                   | Agregar etiquetas o cambiar la paleta                        |
 | La imagen no tiene descripción                           | Faltó `fig.alt`                                        | Escribir qué muestra el gráfico                              |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Encontrar los problemas**</span>
-
-Indique qué problemas tiene la figura de los colores decorativos. Use la lista de revisión.
-
-<details>
-<summary>Ver solución</summary>
-
-Las barras están en orden alfabético, los colores no significan nada, el texto del eje está girado, la leyenda repite los nombres, el fondo gris sobra, y los ejes no aclaran que se trata del número de viviendas.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Corregir un gráfico**</span>
-
-Ejecute este código y corríjalo para que cumpla la lista de revisión:
-
-```{r, eval=FALSE}
-ggplot(vivienda_faltantes, aes(x = factor(estrato), fill = factor(estrato))) +
-  geom_bar() +
-  coord_cartesian(ylim = c(1000, 3000))
-```
-
-<details>
-<summary>Ver solución</summary>
-
-```{r fig-reto2, fig.width=8, fig.height=4.4, fig.cap="Número de viviendas por estrato", fig.alt="Cuatro barras azules con el eje desde cero: estrato 3 con 1453 viviendas, estrato 4 con 2131, estrato 5 con 2751 y estrato 6 con 1992", out.width="100%"}
-estratos <- as.data.frame(table(vivienda_faltantes$estrato))
-names(estratos) <- c("estrato", "viviendas")
-
-ggplot(estratos, aes(x = estrato, y = viviendas)) +
-  geom_col(fill = "#034A94", width = 0.7) +
-  geom_text(aes(label = viviendas), vjust = -0.5, size = 4.8) +
-  scale_y_continuous(limits = c(0, 3200), breaks = seq(0, 3000, 500), expand = c(0, 0)) +
-  labs(x = "Estrato", y = "Número de viviendas") +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.x = element_blank(), plot.margin = margin(10, 20, 5, 5))
-```
-
-Se quitó el eje cortado, se usó un solo color porque el eje ya indica el estrato, y se agregaron nombres y etiquetas.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Escribir la alternativa de texto**</span>
-
-Escriba una descripción para la figura de la versión corregida de las zonas.
-
-<details>
-<summary>Ver solución</summary>
-
-Una descripción posible es: *Gráfico de barras horizontales ordenadas de mayor a menor. La Zona Sur tiene 4726 viviendas, y le siguen Norte con 1922, Oeste con 1204, Oriente con 351 y Centro con 124.*
-
-</details>
-</div>
 
 <br/>
 

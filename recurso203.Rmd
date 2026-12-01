@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Indicadores de centro**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -231,97 +230,6 @@ Es fácil de calcular, pero solo usa dos datos. Por eso, un dato extremo lo afec
 | Se calcula la media de un código             | Los números solo identifican categorías       | Usar la moda                                     |
 | La media truncada recorta más de lo esperado | `trim` se aplica en cada extremo              | Con `trim = 0.10` se recorta hasta 10 % por cada lado |
 | Se calcula la mediana de datos sin ordenar a mano | La posición se aplica a datos ordenados  | Usar `sort()` antes de ubicar la posición        |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Mediana con un número par de datos**</span>
-
-Calcule a mano la mediana de 12, 7, 20, 15, 9 y 30. Compruebe el resultado con `median()`.
-
-<details>
-<summary>Ver solución</summary>
-
-Ordenados, los datos son 7, 9, 12, 15, 20 y 30. Como $n = 6$, se promedian las posiciones 3 y 4: $(12 + 15) / 2 = 13.5$.
-
-```{r}
-median(c(12, 7, 20, 15, 9, 30))
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Hombres y mujeres**</span>
-
-Con `tapply()`, calcule la media y la mediana del tiempo en minutos según `sex` en `CarreraLuz22`. ¿Quiénes tuvieron menor tiempo promedio? ¿En qué grupo la media supera a la mediana?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-tapply(tiempo, CarreraLuz22$sex, mean)
-tapply(tiempo, CarreraLuz22$sex, median)
-```
-
-Los hombres tuvieron menor tiempo promedio. En los dos grupos, la media supera a la mediana.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. La moda de las viviendas**</span>
-
-Use `table()` y `which.max()` para hallar la moda del número de habitaciones en `vivienda_faltantes`.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-names(which.max(table(vivienda_faltantes$habitac)))
-```
-
-La moda es 3 habitaciones.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Compare tres centros**</span>
-
-Calcule la media, la media truncada al 10 % en cada extremo y la mediana de los tiempos de todos los atletas. ¿Qué observa?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-c(media = mean(tiempo), truncada = mean(tiempo, trim = 0.10), mediana = median(tiempo))
-```
-
-La media truncada queda entre la media y la mediana, porque deja por fuera los tiempos más extremos.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Una propiedad de la media**</span>
-
-Un bono suma 2 puntos a cada nota de un grupo con media de 3.4. Después, todas las notas se multiplican por 1.1. ¿Cuál es la nueva media? Compruébelo con las notas 3, 3.2, 3.4, 3.6 y 3.8.
-
-<details>
-<summary>Ver solución</summary>
-
-Por las propiedades de la media, la nueva media es $1.1 \times (3.4 + 2) = 5.94$.
-
-```{r}
-notas <- c(3, 3.2, 3.4, 3.6, 3.8)
-mean(1.1 * (notas + 2))
-```
-
-</details>
-</div>
 
 <br/>
 

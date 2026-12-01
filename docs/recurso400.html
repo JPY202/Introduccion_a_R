@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Cómo importar datos?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Cómo
 importar datos?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -916,63 +896,6 @@ columna</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-elegir-la-función"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Elegir la
-función</strong></span></h3>
-<p>Abrió un archivo en el Bloc de notas y la primera línea dice
-<code>id;zona;estrato;preciom</code>, y un precio aparece como
-<code>250,5</code>. ¿Qué función usa?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p><code>read_csv2()</code>, porque las columnas se separan con punto y
-coma, y el decimal es una coma.</p>
-</details>
-</div>
-<div id="reto-2.-importar-y-revisar"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Importar y
-revisar</strong></span></h3>
-<p>Importe <code>viviendas.xlsx</code> y calcule cuántas viviendas tiene
-y cuántos datos faltan en <code>parquea</code>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>library(readxl)
-
-datos &lt;- read_excel(&quot;data/ejemplos/viviendas.xlsx&quot;, sheet = 1)
-nrow(datos)</code></pre>
-<pre><code>[1] 200</code></pre>
-<pre class="r"><code>sum(is.na(datos$parquea))</code></pre>
-<pre><code>[1] 31</code></pre>
-</details>
-</div>
-<div id="reto-3.-guardar-para-usar-después"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Guardar para usar
-después</strong></span></h3>
-<p>Guarde <code>viviendas</code> en un archivo <code>RDS</code>, léalo
-de nuevo y compruebe que tiene las mismas dimensiones. Use un archivo
-temporal para no llenar su carpeta.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>archivo &lt;- tempfile(fileext = &quot;.rds&quot;)
-saveRDS(viviendas, archivo)
-
-copia &lt;- readRDS(archivo)
-identical(dim(copia), dim(viviendas))</code></pre>
-<pre><code>[1] TRUE</code></pre>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

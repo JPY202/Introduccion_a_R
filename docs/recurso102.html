@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> RMarkdown</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>RMarkdown</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -1182,113 +1162,6 @@ del ambiente</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-un-archivo-dos-formatos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Un archivo, dos
-formatos</strong></span></h3>
-<p>Descargue <code>ejemplo_rmarkdown.Rmd</code>, ábralo en
-<strong>RStudio</strong> y genere el documento. Después obtenga una
-versión en Word sin cambiar el contenido.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>En el encabezado, cambie <code>output: html_document</code> por
-<code>output: word_document</code> y haga clic en <strong>Knit</strong>.
-El archivo <code>.docx</code> queda en la misma carpeta del
-<code>.Rmd</code>.</p>
-</details>
-</div>
-<div id="reto-2.-su-primer-informe"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Su primer
-informe</strong></span></h3>
-<p>Cree un documento HTML con la base <code>iris</code> que incluya
-título, autor, una tabla con la media de <code>Sepal.Length</code> por
-especie, un gráfico y una oración cuya cifra se calcule con código
-dentro del texto.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Esta es una solución posible:</p>
-<pre><code>---
-title: &quot;Longitud del sépalo por especie&quot;
-author: &quot;Nombre del estudiante&quot;
-output: html_document
----
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
-```
-
-## Resumen
-
-La base `iris` tiene `r nrow(iris)` flores y la longitud media del sépalo es de `r round(mean(iris$Sepal.Length), 2)` cm.
-
-```{r}
-medias &lt;- aggregate(Sepal.Length ~ Species, data = iris, FUN = mean)
-names(medias) &lt;- c(&quot;Especie&quot;, &quot;Longitud media (cm)&quot;)
-knitr::kable(medias, digits = 2, caption = &quot;Longitud media del sépalo por especie&quot;)
-```
-
-## Gráfico
-
-```{r, fig.cap=&quot;Longitud del sépalo por especie&quot;}
-boxplot(Sepal.Length ~ Species, data = iris, las = 1,
-        xlab = &quot;Especie&quot;, ylab = &quot;Longitud del sépalo (cm)&quot;)
-```</code></pre>
-</details>
-</div>
-<div id="reto-3.-un-informe-para-otro-lector"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Un informe para otro
-lector</strong></span></h3>
-<p>Modifique el informe del reto anterior para que tenga tabla de
-contenido y no muestre el código ni los mensajes. Luego elimine las
-filas de la especie <code>setosa</code> y compruebe que las cifras del
-texto se actualizan solas.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>La tabla de contenido se activa en el encabezado:</p>
-<pre><code>output:
-  html_document:
-    toc: true</code></pre>
-<p>El código y los mensajes se ocultan en el primer bloque. Allí mismo
-se pueden cambiar los datos, y los demás bloques deben usar
-<code>datos</code> en lugar de <code>iris</code>:</p>
-<pre class="r"><code>knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
-datos &lt;- subset(iris, Species != &quot;setosa&quot;)</code></pre>
-<p>Al generar de nuevo el documento, la oración indica 100 flores en
-lugar de 150.</p>
-</details>
-</div>
-<div id="reto-4.-funciona-en-la-consola-pero-no-en-knit"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. Funciona en la consola,
-pero no en Knit</strong></span></h3>
-<p>Una persona ejecuta <code>datos &lt;- iris</code> en la consola. Su
-archivo <code>.Rmd</code> solo tiene un bloque con
-<code>summary(datos)</code>. Al hacer clic en <strong>Knit</strong>
-aparece el error <code>object 'datos' not found</code>. ¿Qué pasó y cómo
-se corrige?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p><strong>Knit</strong> trabaja en una sesión nueva y no ve los objetos
-creados en la consola. Se debe crear el objeto dentro del
-<code>.Rmd</code>, antes de usarlo:</p>
-<pre class="r"><code>datos &lt;- iris
-summary(datos)</code></pre>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

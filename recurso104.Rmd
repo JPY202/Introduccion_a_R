@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Paquetes en R**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -296,7 +295,7 @@ library(tidyverse)               # activa los paquetes principales
 
 Otros paquetes, como `readxl` para archivos de Excel y `haven` para SPSS, Stata y SAS, se instalan con el tidyverse, pero cada uno se carga con su propio `library()`.
 
-### <span style="color:#034a94">**Paquetes que se usan en esta unidad**</span>
+### <span style="color:#034a94">**Paquetes que se usan en este curso**</span>
 
 | Paquete          | Para qué sirve                                          | Tema                      |
 |:-----------------|:--------------------------------------------------------|:--------------------------|
@@ -344,95 +343,6 @@ Que un paquete esté publicado no garantiza que el método sea el adecuado para 
 | `package 'x' is not available`            | El nombre está mal escrito o no está en CRAN | Revisar mayúsculas y el nombre             |
 | `namespace ... is already loaded`         | Se quiere actualizar un paquete en uso   | Reiniciar **R** e intentar de nuevo            |
 | La función da un error extraño            | Otra función la enmascaró                | Usar `paquete::función()`                      |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. ¿Qué falta?**</span>
-
-Un estudiante abre **RStudio** y ejecuta el siguiente código. Obtiene el error `could not find function "ggplot"`, aunque ayer el código funcionó. ¿Qué pasó y cómo se corrige?
-
-```{r, eval=FALSE}
-ggplot(iris, aes(Sepal.Length, Petal.Length)) + geom_point()
-```
-
-<details>
-<summary>Ver solución</summary>
-
-El paquete sigue instalado, pero la sesión es nueva y no se ha cargado. Se debe agregar `library(ggplot2)` al inicio del script. No hace falta instalarlo de nuevo.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Corrija las instrucciones**</span>
-
-Encuentre el error en cada línea.
-
-```{r, eval=FALSE}
-install.packages(ggplot2)
-install.packages(install.packages("dplyr"))
-library(update.packages())
-library(GGPLOT2)
-```
-
-<details>
-<summary>Ver solución</summary>
-
-```{r, eval=FALSE}
-install.packages("ggplot2")    # faltaban las comillas
-install.packages("dplyr")      # estaba repetida la función
-update.packages()             # no va dentro de library()
-library(ggplot2)               # R distingue mayúsculas de minúsculas
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. El filtro que no filtra**</span>
-
-Sin cargar ningún paquete adicional, una persona ejecuta `filter(iris, Species == "setosa")` y obtiene un error. ¿Qué función se está usando realmente? ¿Cómo se soluciona?
-
-<details>
-<summary>Ver solución</summary>
-
-Se está usando `stats::filter()`, que sirve para series de tiempo. Hay que usar la de `dplyr`, con `library(dplyr)` o escribiendo el nombre del paquete:
-
-```{r}
-head(dplyr::filter(iris, Species == "setosa"), 2)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Conozca el paquete del curso**</span>
-
-Instale `paqueteMETODOS`. Calcule cuántas personas de la categoría `4. Veteranos B` hay en `CarreraLuz22` y su tiempo promedio en minutos. Después use `sizep()` para hallar el tamaño de muestra que estima una proporción con 95 % de confianza, `p = 0.5` y error de 0.05.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r, eval=FALSE}
-library(paqueteMETODOS)
-library(dplyr)
-
-data("CarreraLuz22")
-
-CarreraLuz22 |>
-  filter(categoria == "4. Veteranos B") |>
-  summarise(personas = n(), promedio = mean(timerun / 60))
-
-sizep(1.96, 0.5, 0.05)
-```
-
-Son 227 personas, con un promedio de 64.5 minutos, y `sizep()` da 384.16, por lo que se necesitan 385. El tamaño de muestra se redondea hacia arriba.
-
-</details>
-</div>
 
 <br/>
 

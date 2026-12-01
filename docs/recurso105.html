@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> IA en RStudio</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>IA en
 RStudio</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -944,135 +924,6 @@ Assistant</strong></td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-mejore-la-petición"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Mejore la
-petición</strong></span></h3>
-<p>Reescriba esta petición para que sea clara: <em>Haz una tabla de los
-carros</em>. Quiere obtener, con la base <code>mtcars</code>, la media
-de <code>mpg</code> por número de cilindros.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Una versión posible es: <em>Con la base <code>mtcars</code> de R,
-crea una tabla con la media de <code>mpg</code> según <code>cyl</code>.
-Usa <code>aggregate()</code>, redondea a dos decimales y muéstrala con
-<code>knitr::kable()</code>.</em></p>
-<pre class="r"><code>tabla &lt;- aggregate(mpg ~ cyl, data = mtcars, FUN = mean)
-knitr::kable(tabla, digits = 2)</code></pre>
-<table>
-<thead>
-<tr class="header">
-<th align="right">cyl</th>
-<th align="right">mpg</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="right">4</td>
-<td align="right">26.66</td>
-</tr>
-<tr class="even">
-<td align="right">6</td>
-<td align="right">19.74</td>
-</tr>
-<tr class="odd">
-<td align="right">8</td>
-<td align="right">15.10</td>
-</tr>
-</tbody>
-</table>
-</details>
-</div>
-<div id="reto-2.-el-dato-faltante"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. El dato
-faltante</strong></span></h3>
-<p>Suponga que, para obtener la media de <code>ventas</code>, una
-herramienta propone el siguiente código. Se ejecuta sin errores. ¿Es
-correcto?</p>
-<pre class="r"><code>ventas &lt;- c(120, 85, NA, 240, 60)
-ventas[is.na(ventas)] &lt;- 0
-mean(ventas)</code></pre>
-<pre><code>[1] 101</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>No es correcto. Un dato faltante no significa que la venta fue cero,
-y ese reemplazo baja la media. Lo adecuado es excluirlo, salvo que se
-sepa que el valor era cero:</p>
-<pre class="r"><code>ventas &lt;- c(120, 85, NA, 240, 60)
-mean(ventas, na.rm = TRUE)</code></pre>
-<pre><code>[1] 126.25</code></pre>
-<p>La media pasa de 101 a 126.25. Además, conviene informar que hay un
-dato faltante.</p>
-</details>
-</div>
-<div id="reto-3.-el-método-equivocado"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. El método
-equivocado</strong></span></h3>
-<p>La base <code>sleep</code> contiene el aumento en horas de sueño de
-10 pacientes con dos medicamentos. La variable <code>ID</code>
-identifica al paciente. Una herramienta propone el siguiente código y
-concluye que no hay diferencia, porque el valor p es mayor que 0.05.
-Revise <code>sleep</code> y <code>?sleep</code>. ¿Qué está mal?</p>
-<pre class="r"><code>t.test(extra ~ group, data = sleep)$p.value</code></pre>
-<pre><code>[1] 0.07939414</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>El código trata los datos como dos grupos independientes, pero son 10
-pacientes medidos dos veces. Es un diseño pareado:</p>
-<pre class="r"><code>extra1 &lt;- sleep$extra[sleep$group == 1]
-extra2 &lt;- sleep$extra[sleep$group == 2]
-
-t.test(extra2, extra1, paired = TRUE)$p.value</code></pre>
-<pre><code>[1] 0.00283289</code></pre>
-<p>Con la prueba pareada, el valor p es cercano a 0.003 y la diferencia
-media es de 1.58 horas. La conclusión cambia. Los dos códigos se
-ejecutan sin errores: lo que los distingue es el diseño del estudio.</p>
-</details>
-</div>
-<div id="reto-4.-qué-se-puede-compartir"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. ¿Qué se puede
-compartir?</strong></span></h3>
-<p>Debe analizar una base de pacientes con las columnas
-<code>nombre</code>, <code>cedula</code>, <code>edad</code>,
-<code>diagnostico</code> y <code>costo</code>, y quiere pedir ayuda a
-una herramienta externa para hacer un gráfico. ¿Cómo lo haría sin
-exponer esa información?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>No se debe enviar la base. Se puede describir solo su estructura o
-crear una base simulada con las mismas columnas. Las funciones se
-prueban en los datos simulados y después se ejecutan localmente con los
-datos reales.</p>
-<pre class="r"><code>set.seed(1)
-simulada &lt;- data.frame(
-  edad = sample(18:80, 5),
-  diagnostico = sample(c(&quot;A&quot;, &quot;B&quot;), 5, replace = TRUE),
-  costo = round(runif(5, 100, 500))
-)
-str(simulada)</code></pre>
-<pre><code>&#39;data.frame&#39;:   5 obs. of  3 variables:
- $ edad       : int  74 21 56 18 51
- $ diagnostico: chr  &quot;A&quot; &quot;A&quot; &quot;A&quot; &quot;B&quot; ...
- $ costo      : num  182 171 375 254 408</code></pre>
-<p>También hay que confirmar si las reglas de la institución permiten
-usar la herramienta.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

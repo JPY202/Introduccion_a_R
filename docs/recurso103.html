@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Proyecto en RStudio</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>Proyecto en RStudio</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -884,8 +864,7 @@ otra persona puede instalar exactamente las mismas versiones.</p>
 
 renv::init()</code></pre>
 <p><strong>¿Cuándo usarlo?</strong> En trabajos largos, compartidos o
-que deban repetirse en el futuro, como una tesis. No es necesario en
-esta unidad.</p>
+que deban repetirse en el futuro, como una tesis. No es necesario en este curso.</p>
 <p><br/></p>
 </div>
 <div id="qué-es-el-control-de-versiones-con-git" class="section level2">
@@ -894,8 +873,7 @@ con Git?</strong></span></h2>
 <p><strong>Git</strong> guarda el historial de cambios de un proyecto, y
 <strong>GitHub</strong> permite compartirlo. La opción <strong>Version
 Control</strong> crea un proyecto a partir de un repositorio. Es útil
-para colaborar y para recuperar versiones anteriores, pero no se
-requiere en esta unidad. El libro <a
+para colaborar y para recuperar versiones anteriores, pero no se requiere en este curso. El libro <a
 href="https://happygitwithr.com/">Happy Git and GitHub for the useR</a>
 es una buena guía para empezar.</p>
 <p><br/></p>
@@ -985,141 +963,6 @@ datos</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<p>Para estos retos,
-<a href="data/proyecto_ventas.zip" download>descargue el proyecto de
-ejemplo</a>, descomprímalo y abra
-<code>proyecto_ventas.Rproj</code>.</p>
-<div id="reto-1.-funcionará-en-otro-computador"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. ¿Funcionará en otro
-computador?</strong></span></h3>
-<p>Indique cuáles de estas líneas funcionarán en el computador de un
-compañero que recibe el proyecto completo:</p>
-<pre class="r"><code>a &lt;- read.csv(&quot;C:/Users/Ana/Escritorio/ventas.csv&quot;)
-b &lt;- read.csv(&quot;data/ventas.csv&quot;)
-c &lt;- read.csv(&quot;data\ventas.csv&quot;)
-d &lt;- read.csv(file.path(&quot;data&quot;, &quot;ventas.csv&quot;))
-setwd(&quot;C:/Users/Ana/Escritorio&quot;); e &lt;- read.csv(&quot;ventas.csv&quot;)</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<ul>
-<li><code>a</code>: no, porque es una ruta absoluta.</li>
-<li><code>b</code>: sí, es una ruta relativa al proyecto.</li>
-<li><code>c</code>: no. <strong>R</strong> interpreta <code>\v</code>
-como un carácter especial, así que no encuentra el archivo.</li>
-<li><code>d</code>: sí, también es una ruta relativa.</li>
-<li><code>e</code>: no, porque <code>setwd()</code> depende de una
-carpeta de otro computador.</li>
-</ul>
-</details>
-</div>
-<div id="reto-2.-del-script-a-un-resultado"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Del script a un
-resultado</strong></span></h3>
-<p>Cree el script <code>R/02-promedios.R</code>. Debe leer los datos,
-calcular las ventas promedio por tienda, ordenarlas de mayor a menor y
-guardar el resultado en <code>output/promedio_por_tienda.csv</code>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>ventas &lt;- read.csv(&quot;data/ventas.csv&quot;)
-
-promedio &lt;- aggregate(ventas ~ tienda, data = ventas, FUN = mean)
-promedio &lt;- promedio[order(promedio$ventas, decreasing = TRUE), ]
-promedio</code></pre>
-<pre><code>  tienda ventas
-1   Cali 133.25
-3  Pasto  91.25
-2  Neiva  70.50</code></pre>
-<p>Para guardar el resultado:</p>
-<pre class="r"><code>write.csv(promedio, &quot;output/promedio_por_tienda.csv&quot;, row.names = FALSE)</code></pre>
-</details>
-</div>
-<div id="reto-3.-la-ruta-rota"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. La ruta
-rota</strong></span></h3>
-<p>Cree la carpeta <code>informes</code>, mueva allí
-<code>informe.Rmd</code> y haga clic en <strong>Knit</strong>. ¿Qué
-error aparece, por qué ocurre y cuáles son dos formas de corregirlo?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Aparece <code>cannot open the connection</code>. Al generar el
-documento, las rutas se calculan desde la carpeta del <code>.Rmd</code>,
-y dentro de <code>informes</code> no existe
-<code>data/ventas.csv</code>.</p>
-<p>Se puede subir un nivel con <code>..</code>, o construir la ruta
-desde la raíz con <code>here</code>:</p>
-<pre class="r"><code>ventas &lt;- read.csv(&quot;../data/ventas.csv&quot;)
-
-ventas &lt;- read.csv(here::here(&quot;data&quot;, &quot;ventas.csv&quot;))</code></pre>
-</details>
-</div>
-<div id="reto-4.-funciona-pero-solo-hoy"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. Funciona, pero solo
-hoy</strong></span></h3>
-<p>Un estudiante ejecutó en la consola
-<code>ventas &lt;- read.csv("data/ventas.csv")</code> y
-<code>library(dplyr)</code>, y luego guardó solo este script. Explique
-por qué funciona ahora, por qué fallará al reiniciar <strong>R</strong>
-y cómo corregirlo.</p>
-<pre class="r"><code>ventas |&gt;
-  group_by(tienda) |&gt;
-  summarise(total = sum(ventas))</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Funciona porque el objeto y el paquete siguen activos en la sesión.
-Al reiniciar <strong>R</strong>, ninguno de los dos existe. El script
-debe incluir todo lo que necesita:</p>
-<pre class="r"><code>library(dplyr)
-
-ventas &lt;- read.csv(&quot;data/ventas.csv&quot;)
-
-ventas |&gt;
-  group_by(tienda) |&gt;
-  summarise(total = sum(ventas))</code></pre>
-</details>
-</div>
-<div id="reto-5.-ordene-el-proyecto"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 5. Ordene el
-proyecto</strong></span></h3>
-<p>Proponga una organización y mejores nombres para estos archivos:
-<code>Untitled1.R</code>, <code>grafico final.png</code>,
-<code>datos (1).xlsx</code>, <code>informe entrega.Rmd</code> y
-<code>limpieza nueva.R</code>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Una posible organización es la siguiente:</p>
-<pre><code>proyecto/
-├── proyecto.Rproj
-├── informe_entrega.Rmd
-├── data/
-│   └── datos_originales.xlsx
-├── R/
-│   ├── 01-limpieza.R
-│   └── 02-analisis.R
-└── output/
-    └── grafico_final.png</code></pre>
-<p>El nombre de <code>Untitled1.R</code> depende de lo que haga el
-script. Primero hay que abrirlo y revisar su contenido.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

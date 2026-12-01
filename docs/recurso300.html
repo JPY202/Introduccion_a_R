@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Qué es un gráfico?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Qué
 es un gráfico?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -948,78 +928,6 @@ por fuera</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-identificar-los-elementos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Identificar los
-elementos</strong></span></h3>
-<p>Observe la figura del número de viviendas por estrato. Indique cuál
-es el eje de valores, cuál es el eje de conceptos y qué elemento clave
-le falta. ¿Por qué esta figura no necesita leyenda?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>El eje de valores es el vertical, con el número de viviendas. El eje
-de conceptos es el horizontal, con los estratos. Le falta la fuente de
-los datos. No necesita leyenda porque todas las barras representan lo
-mismo.</p>
-</details>
-</div>
-<div id="reto-2.-su-primer-gráfico-con-ggplot2"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Su primer gráfico con
-ggplot2</strong></span></h3>
-<p>Haga un gráfico de barras del número de viviendas por tipo. Antes
-unifique las categorías como se hizo en <a href="recurso201.html">Tablas
-de frecuencia</a>. Fije el eje para que contenga las barras.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>tipo &lt;- tolower(vivienda_faltantes$tipo)
-tipo[tipo == &quot;apto&quot;] &lt;- &quot;apartamento&quot;
-
-tipos &lt;- as.data.frame(table(tipo))
-names(tipos) &lt;- c(&quot;tipo&quot;, &quot;viviendas&quot;)
-
-ggplot(tipos, aes(x = viviendas, y = reorder(tipo, viviendas))) +
-  geom_col(fill = &quot;#034A94&quot;, width = 0.6) +
-  scale_x_continuous(limits = c(0, 6000), breaks = seq(0, 6000, 1000), expand = c(0, 0)) +
-  labs(x = &quot;Número de viviendas&quot;, y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.y = element_blank(), plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso300_files/figure-html/fig-reto5-1.png" alt="Dos barras horizontales: 5106 apartamentos y 3221 casas" width="100%" />
-<p class="caption">
-Número de viviendas por tipo
-</p>
-</div>
-</details>
-</div>
-<div id="reto-3.-corregir-el-código"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Corregir el
-código</strong></span></h3>
-<p>El siguiente código busca un gráfico de barras azules de los
-estratos, pero las barras salen de otro color, con una leyenda que no
-sirve. ¿Cuál es el error?</p>
-<pre class="r"><code>ggplot(estratos, aes(x = estrato, y = viviendas, fill = &quot;#034A94&quot;)) +
-  geom_col()</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>El color está dentro de <code>aes()</code>. Allí <strong>R</strong>
-lo interpreta como una variable con un único valor, y no como un color.
-Debe escribirse dentro de <code>geom_col()</code>:</p>
-<pre class="r"><code>ggplot(estratos, aes(x = estrato, y = viviendas)) +
-  geom_col(fill = &quot;#034A94&quot;)</code></pre>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Indicadores de forma</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>Indicadores de forma</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -846,102 +826,6 @@ curva</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-identifique-la-forma"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Identifique la
-forma</strong></span></h3>
-<p>Una variable tiene una media de 40, una mediana de 55 y una cola
-larga hacia los valores bajos. ¿Qué signo espera en su coeficiente de
-asimetría?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Negativo, porque la cola larga está hacia la izquierda.</p>
-</details>
-</div>
-<div id="reto-2.-la-edad-de-los-atletas"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. La edad de los
-atletas</strong></span></h3>
-<p>Calcule la asimetría y la curtosis de <code>edad</code> en
-<code>CarreraLuz22</code> e interprete los resultados.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>c(asimetria = skewness(CarreraLuz22$edad), curtosis = kurtosis(CarreraLuz22$edad))</code></pre>
-<pre><code>asimetria  curtosis 
-0.6386494 0.1144357 </code></pre>
-<p>La asimetría es positiva: hay una cola hacia las edades altas. La
-curtosis es cercana a cero: las colas son similares a las de una
-normal.</p>
-</details>
-</div>
-<div id="reto-3.-hombres-y-mujeres"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Hombres y
-mujeres</strong></span></h3>
-<p>Use <code>tapply()</code> para calcular la asimetría del tiempo según
-<code>sex</code>. ¿En qué grupo la cola derecha es más marcada?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>tapply(tiempo, CarreraLuz22$sex, skewness)</code></pre>
-<pre><code>   Hombre     Mujer 
-1.0811993 0.3749535 </code></pre>
-<p>En los hombres, cuya asimetría es mayor.</p>
-</details>
-</div>
-<div id="reto-4.-el-efecto-de-un-dato-extremo"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. El efecto de un dato
-extremo</strong></span></h3>
-<p>Calcule la asimetría y la curtosis del tiempo de los hombres con y
-sin el mayor tiempo de la carrera. ¿Qué concluye?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>hombres &lt;- tiempo[CarreraLuz22$sex == &quot;Hombre&quot;]
-sin_maximo &lt;- hombres[hombres &lt; max(hombres)]
-
-c(asimetria = skewness(hombres), curtosis = kurtosis(hombres))</code></pre>
-<pre><code>asimetria  curtosis 
- 1.081199  4.504920 </code></pre>
-<pre class="r"><code>c(asimetria = skewness(sin_maximo), curtosis = kurtosis(sin_maximo))</code></pre>
-<pre><code>asimetria  curtosis 
-0.6403497 0.5359142 </code></pre>
-<p>Un solo dato cambia mucho los dos coeficientes, y en especial la
-curtosis. Conviene revisar los valores extremos antes de
-interpretarlos.</p>
-</details>
-</div>
-<div id="reto-5.-un-resumen-completo"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 5. Un resumen
-completo</strong></span></h3>
-<p>Escriba un párrafo que describa los precios de las viviendas con un
-indicador de centro, uno de dispersión y uno de forma.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>c(mediana = median(precio), Q1 = unname(quantile(precio, 0.25)),
-  Q3 = unname(quantile(precio, 0.75)), asimetria = skewness(precio))</code></pre>
-<pre><code>  mediana        Q1        Q3 asimetria 
-330.00000 220.00000 540.00000   1.84744 </code></pre>
-<p>Una redacción posible es: <em>El precio mediano fue de 330 millones,
-y la mitad central de los precios estuvo entre 220 y 540 millones. La
-distribución es asimétrica a la derecha, porque hay viviendas con
-precios muy altos.</em></p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

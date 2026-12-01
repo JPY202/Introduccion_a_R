@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Cómo tratar los datos faltantes?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Cómo
 tratar los datos faltantes?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -1359,129 +1339,6 @@ bases y usar <code>pool()</code></td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-qué-mecanismo-es"
-class="section level3 toc-ignore content-box-yellow">
-<h3 class="toc-ignore"><span style="color:#686868"><strong>Reto 1. ¿Qué
-mecanismo es?</strong></span></h3>
-<p>Clasifique cada caso como MCAR, MAR o MNAR, e indique qué supuesto se
-hace:</p>
-<ul>
-<li>Un sensor de temperatura falla por cortes de energía, sin relación
-con el clima.</li>
-<li>En una encuesta, las personas mayores responden menos las preguntas
-digitales, y la edad se registró.</li>
-<li>Quienes tienen más deudas no reportan su valor.</li>
-</ul>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>El primero sería MCAR, el segundo MAR y el tercero MNAR. En los tres
-casos es un supuesto basado en lo que se sabe del estudio, porque los
-datos por sí solos no lo demuestran.</p>
-</details>
-</div>
-<div id="reto-2.-comparar-grupos"
-class="section level3 toc-ignore content-box-yellow">
-<h3 class="toc-ignore"><span style="color:#686868"><strong>Reto 2.
-Comparar grupos</strong></span></h3>
-<p>Calcule el porcentaje de faltantes de <code>piso</code> por tipo de
-vivienda. ¿Parecen MCAR?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>tipo &lt;- tolower(viviendas$tipo)
-tipo[tipo == &quot;apto&quot;] &lt;- &quot;apartamento&quot;
-
-round(100 * tapply(is.na(viviendas$piso), tipo, mean), 1)</code></pre>
-<pre><code>apartamento        casa 
-       27.1        39.0 </code></pre>
-<p>Falta en el 27.1 % de los apartamentos y en el 39 % de las casas. La
-falta se relaciona con el tipo, así que no parece MCAR. Además, en las
-casas el piso podría no aplicar.</p>
-</details>
-</div>
-<div id="reto-3.-el-efecto-de-la-media"
-class="section level3 toc-ignore content-box-yellow">
-<h3 class="toc-ignore"><span style="color:#686868"><strong>Reto 3. El
-efecto de la media</strong></span></h3>
-<p>Impute <code>Solar.R</code> con su media y compare la desviación
-estándar antes y después.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>solar &lt;- replace(aire$Solar.R, is.na(aire$Solar.R), mean(aire$Solar.R, na.rm = TRUE))
-round(c(antes = sd(aire$Solar.R, na.rm = TRUE), despues = sd(solar)), 1)</code></pre>
-<pre><code>  antes despues 
-   90.1    88.0 </code></pre>
-<p>Baja poco, porque solo faltan 7 datos. El efecto depende de cuántos
-valores se reemplazan.</p>
-</details>
-</div>
-<div id="reto-4.-imputación-múltiple"
-class="section level3 toc-ignore content-box-yellow">
-<h3 class="toc-ignore"><span style="color:#686868"><strong>Reto 4.
-Imputación múltiple</strong></span></h3>
-<p>Con <code>aire</code>, use <code>mice()</code> con 20 bases para
-estimar la media de <code>Solar.R</code>. Compárela con la media de los
-datos disponibles.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>ajuste_solar &lt;- with(imputacion, lm(Solar.R ~ 1))
-round(summary(pool(ajuste_solar))[, c(&quot;estimate&quot;, &quot;std.error&quot;)], 2)</code></pre>
-<pre><code>  estimate std.error
-1   184.72      7.51</code></pre>
-<pre class="r"><code>round(mean(aire$Solar.R, na.rm = TRUE), 2)</code></pre>
-<pre><code>[1] 185.93</code></pre>
-<p>La base <code>imputacion</code> ya contiene <code>Solar.R</code>. Las
-dos medias son parecidas, porque faltan pocos datos.</p>
-</details>
-</div>
-<div id="reto-5.-explore-el-mecanismo-de-piso"
-class="section level3 toc-ignore content-box-yellow">
-<h3 class="toc-ignore"><span style="color:#686868"><strong>Reto 5.
-Explore el mecanismo de piso</strong></span></h3>
-<p>Siga los pasos 2 y 3 de <a href="#cómo-se-explora-el-mecanismo">¿Cómo
-se explora el mecanismo?</a> para la variable <code>piso</code>: compare
-el porcentaje de faltantes por zona, la mediana del precio con y sin el
-dato, y aplique la prueba de Little. ¿Qué supuesto adoptaría y por
-qué?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>falta_piso &lt;- is.na(viviendas$piso)
-round(100 * tapply(falta_piso, viviendas$zona, mean), 1)</code></pre>
-<pre><code> Zona Centro   Zona Norte   Zona Oeste Zona Oriente     Zona Sur 
-        44.4         40.7         32.8         40.7         26.7 </code></pre>
-<pre class="r"><code>tapply(viviendas$preciom, falta_piso, median)</code></pre>
-<pre><code>FALSE  TRUE 
-  320   350 </code></pre>
-<pre class="r"><code>mcar_test(numericas)</code></pre>
-<pre><code># A tibble: 1 × 4
-  statistic    df p.value missing.patterns
-      &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;            &lt;int&gt;
-1     1466.    17       0                4</code></pre>
-<p>El porcentaje de faltantes cambia según la zona: va del 26.7 % en la
-Zona Sur al 44.4 % en la Zona Centro. El precio mediano es parecido en
-los dos grupos, pero la prueba de Little rechaza MCAR, así que hay
-evidencia contra MCAR. Se puede asumir MAR si se incluyen en la
-imputación la zona y el tipo, que también se relaciona con la falta,
-como se vio en el reto 2. Sin embargo, <code>piso</code> puede no
-aplicar en una casa de un solo nivel. Si es así, el faltante no se
-imputa: se recodifica, como se explicó en <a
-href="#todo-faltante-se-debe-llenar">¿Todo faltante se debe
-llenar?</a>.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

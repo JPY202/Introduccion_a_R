@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Qué hace bueno a un gráfico?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Qué
 hace bueno a un gráfico?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -930,75 +910,6 @@ costumbre</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-encontrar-los-problemas"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Encontrar los
-problemas</strong></span></h3>
-<p>Indique qué problemas tiene la figura de los colores decorativos. Use
-la lista de revisión.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Las barras están en orden alfabético, los colores no significan nada,
-el texto del eje está girado, la leyenda repite los nombres, el fondo
-gris sobra, y los ejes no aclaran que se trata del número de
-viviendas.</p>
-</details>
-</div>
-<div id="reto-2.-corregir-un-gráfico"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Corregir un
-gráfico</strong></span></h3>
-<p>Ejecute este código y corríjalo para que cumpla la lista de
-revisión:</p>
-<pre class="r"><code>ggplot(vivienda_faltantes, aes(x = factor(estrato), fill = factor(estrato))) +
-  geom_bar() +
-  coord_cartesian(ylim = c(1000, 3000))</code></pre>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>estratos &lt;- as.data.frame(table(vivienda_faltantes$estrato))
-names(estratos) &lt;- c(&quot;estrato&quot;, &quot;viviendas&quot;)
-
-ggplot(estratos, aes(x = estrato, y = viviendas)) +
-  geom_col(fill = &quot;#034A94&quot;, width = 0.7) +
-  geom_text(aes(label = viviendas), vjust = -0.5, size = 4.8) +
-  scale_y_continuous(limits = c(0, 3200), breaks = seq(0, 3000, 500), expand = c(0, 0)) +
-  labs(x = &quot;Estrato&quot;, y = &quot;Número de viviendas&quot;) +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.x = element_blank(), plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso306_files/figure-html/fig-reto2-1.png" alt="Cuatro barras azules con el eje desde cero: estrato 3 con 1453 viviendas, estrato 4 con 2131, estrato 5 con 2751 y estrato 6 con 1992" width="100%" />
-<p class="caption">
-Número de viviendas por estrato
-</p>
-</div>
-<p>Se quitó el eje cortado, se usó un solo color porque el eje ya indica
-el estrato, y se agregaron nombres y etiquetas.</p>
-</details>
-</div>
-<div id="reto-3.-escribir-la-alternativa-de-texto"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Escribir la alternativa
-de texto</strong></span></h3>
-<p>Escriba una descripción para la figura de la versión corregida de las
-zonas.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Una descripción posible es: <em>Gráfico de barras horizontales
-ordenadas de mayor a menor. La Zona Sur tiene 4726 viviendas, y le
-siguen Norte con 1922, Oeste con 1204, Oriente con 351 y Centro con
-124.</em></p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

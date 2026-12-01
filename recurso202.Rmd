@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Indicadores estadísticos**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -147,76 +146,6 @@ Por ejemplo, 9.4 % dice más cuando se sabe que es la tasa de desocupación del 
 | Comparar cifras de periodos distintos sin aclararlo | Falta el contexto                            | Indicar población, lugar y periodo                 |
 | Confundir puntos porcentuales con porcentaje   | De 8.6 % a 9.4 % hay 0.8 puntos porcentuales      | Indicar qué tipo de cambio se reporta              |
 | Interpretar un percentil como un puntaje       | El percentil indica una posición                  | Explicar qué porcentaje queda por debajo           |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Clasifique los indicadores**</span>
-
-Indique si cada indicador es de centro, posición, dispersión o forma: mediana, percentil 90, rango intercuartílico, asimetría, moda y coeficiente de variación.
-
-<details>
-<summary>Ver solución</summary>
-
-- **Centro:** mediana y moda.
-- **Posición:** percentil 90. La mediana también es una posición, porque es el percentil 50.
-- **Dispersión:** rango intercuartílico y coeficiente de variación.
-- **Forma:** asimetría.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Lea un resultado**</span>
-
-Un artículo informa que la edad de 1,099 pacientes tuvo una mediana de 47 años, con rango intercuartílico de 35 a 58. ¿Qué significan esas cifras?
-
-<details>
-<summary>Ver solución</summary>
-
-La mitad de los pacientes tiene 47 años o menos. Cerca del 25 % tiene 35 años o menos, cerca del 25 % tiene 58 años o más, y la mitad central está entre 35 y 58 años.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. ¿Media o mediana?**</span>
-
-Suponga que cinco personas ganan 1.2, 1.3, 1.5, 1.8 y 30 millones de pesos al mes. Calcule la media y la mediana. ¿Cuál describe mejor a un ingreso típico?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-ingresos <- c(1.2, 1.3, 1.5, 1.8, 30)
-
-c(media = mean(ingresos), mediana = median(ingresos))
-```
-
-La mediana describe mejor un ingreso típico, porque un solo ingreso muy alto eleva la media por encima de lo que ganan los otros cuatro.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Reporte por grupos**</span>
-
-Con `CarreraLuz22`, calcule la media y la desviación estándar del tiempo en minutos para hombres y mujeres. Escríbalas en el formato media (DE).
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-medias <- tapply(tiempo, CarreraLuz22$sex, mean)
-desviaciones <- tapply(tiempo, CarreraLuz22$sex, sd)
-
-paste0(names(medias), ": ", round(medias, 1), " (", round(desviaciones, 1), ")")
-```
-
-</details>
-</div>
 
 <br/>
 

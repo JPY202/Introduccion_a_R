@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Tablas de frecuencia**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -341,103 +340,6 @@ formattable(estudiantes, list(
 | Un dato queda en una clase distinta a la esperada | `cut()` incluye el límite superior por defecto   | Revisar el argumento `right`                     |
 | `cut()` devuelve `NA`                          | Hay datos fuera de los límites                      | Ajustar los límites o usar `include.lowest`      |
 | Las frecuencias relativas no suman 100 %       | Falta una categoría o es un efecto del redondeo     | Revisar $\sum n_i = n$                           |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Satisfacción con un servicio**</span>
-
-Una encuesta sobre el servicio de alimentación y bebidas de una aerolínea obtuvo estas respuestas: Muy regular, 12,837; Regular, 21,988; Bueno, 22,300; Muy bueno, 24,466; y Excelente, 22,313. Construya la tabla de frecuencias. ¿Qué porcentaje respondió Regular o Muy regular?
-
-<details>
-<summary>Ver solución</summary>
-
-La variable es ordinal, así que se conserva el orden y se acumula:
-
-```{r}
-ni <- c(12837, 21988, 22300, 24466, 22313)
-respuestas <- data.frame(
-  nivel = c("Muy regular", "Regular", "Bueno", "Muy bueno", "Excelente"),
-  ni = ni,
-  fi = round(100 * ni / sum(ni), 2),
-  Ni = cumsum(ni),
-  Fi = round(100 * cumsum(ni) / sum(ni), 2)
-)
-respuestas
-```
-
-El 33.52 % respondió Regular o Muy regular. Es el valor de $F_2$.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. ¿Se puede acumular?**</span>
-
-Indique si tiene sentido calcular $F_i$ en estas variables: zona de la ciudad, estrato, número de baños y barrio.
-
-<details>
-<summary>Ver solución</summary>
-
-Tiene sentido en estrato y número de baños, porque sus valores tienen orden. No lo tiene en zona ni en barrio, porque son nominales: el resultado dependería del orden en que se escriban las filas.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Limpie y resuma**</span>
-
-Construya la tabla de frecuencias de `tipo` de `vivienda_faltantes` después de unificar las categorías. ¿Qué porcentaje de las viviendas con dato son apartamentos?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-tipo <- tolower(vivienda_faltantes$tipo)
-tipo[tipo == "apto"] <- "apartamento"
-
-round(100 * prop.table(table(tipo)), 2)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Edades de los atletas**</span>
-
-Construya la tabla de frecuencias de `edad` en `CarreraLuz22`, con clases de 10 años entre 10 y 80, usando `cut()` y la función `tabla_frecuencias()`. ¿Qué porcentaje de atletas tiene 40 años o menos?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-clases_edad <- cut(CarreraLuz22$edad, breaks = seq(10, 80, by = 10))
-tabla_frecuencias(clases_edad)
-```
-
-El porcentaje es el valor de `Fi` en la clase $(30, 40]$: `r tabla_frecuencias(clases_edad)$Fi[3]` %.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Encuentre el error**</span>
-
-Una tabla del Mundial de Catar 2022 registra 5, 5, 13, 4, 0 y 4 equipos por confederación. Compruebe si cumple $\sum n_i = n$, con $n = 32$. ¿Qué concluye?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-sum(c(5, 5, 13, 4, 0, 4))
-```
-
-La suma es 31, así que falta un equipo. En la tabla correcta, Asia tiene 6 equipos, no 5. Por eso conviene comprobar siempre esa suma.
-
-</details>
-</div>
 
 <br/>
 

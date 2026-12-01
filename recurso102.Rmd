@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **RMarkdown**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -312,86 +311,6 @@ RMarkdown [sigue con mantenimiento y soporte](https://blog.jumpingrivers.com/blo
 | `duplicate label`                       | Dos bloques tienen el mismo nombre                    | Cambiar uno de los nombres                     |
 | Error con `install.packages()`          | Se dejó esa instrucción en un bloque                  | Instalar en la consola, una sola vez           |
 | El documento se corta o se ve mal       | Falta cerrar un bloque con ` ``` `                    | Revisar el cierre de cada bloque               |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Un archivo, dos formatos**</span>
-
-Descargue `ejemplo_rmarkdown.Rmd`, ábralo en **RStudio** y genere el documento. Después obtenga una versión en Word sin cambiar el contenido.
-
-<details>
-<summary>Ver solución</summary>
-
-En el encabezado, cambie `output: html_document` por `output: word_document` y haga clic en **Knit**. El archivo `.docx` queda en la misma carpeta del `.Rmd`.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Su primer informe**</span>
-
-Cree un documento HTML con la base `iris` que incluya título, autor, una tabla con la media de `Sepal.Length` por especie, un gráfico y una oración cuya cifra se calcule con código dentro del texto.
-
-<details>
-<summary>Ver solución</summary>
-
-Esta es una solución posible:
-
-```{r, echo=FALSE, comment=""}
-writeLines(readLines("data/solucion_iris.Rmd"))
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Un informe para otro lector**</span>
-
-Modifique el informe del reto anterior para que tenga tabla de contenido y no muestre el código ni los mensajes. Luego elimine las filas de la especie `setosa` y compruebe que las cifras del texto se actualizan solas.
-
-<details>
-<summary>Ver solución</summary>
-
-La tabla de contenido se activa en el encabezado:
-
-```
-output:
-  html_document:
-    toc: true
-```
-
-El código y los mensajes se ocultan en el primer bloque. Allí mismo se pueden cambiar los datos, y los demás bloques deben usar `datos` en lugar de `iris`:
-
-```{r, eval=FALSE}
-knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
-datos <- subset(iris, Species != "setosa")
-```
-
-Al generar de nuevo el documento, la oración indica 100 flores en lugar de 150.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Funciona en la consola, pero no en Knit**</span>
-
-Una persona ejecuta `datos <- iris` en la consola. Su archivo `.Rmd` solo tiene un bloque con `summary(datos)`. Al hacer clic en **Knit** aparece el error `object 'datos' not found`. ¿Qué pasó y cómo se corrige?
-
-<details>
-<summary>Ver solución</summary>
-
-**Knit** trabaja en una sesión nueva y no ve los objetos creados en la consola. Se debe crear el objeto dentro del `.Rmd`, antes de usarlo:
-
-```{r, eval=FALSE}
-datos <- iris
-summary(datos)
-```
-
-</details>
-</div>
 
 <br/>
 

@@ -11,7 +11,7 @@
 
 
 
-<title> Unidad 1. Análisis exploratorio de datos con R</title>
+<title> Introducción a R</title>
 
 <script src="site_libs/header-attrs-2.25/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
@@ -249,7 +249,7 @@ $(document).ready(function () {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -371,24 +371,6 @@ $(document).ready(function () {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -404,15 +386,12 @@ $(document).ready(function () {
 
 
 
-<h1 class="title toc-ignore"><span style="color:#034a94"> <strong>Unidad
-1. Análisis exploratorio de datos con R</strong></span></h1>
+<h1 class="title toc-ignore"><span style="color:#034a94"> <strong>Introducción a R</strong></span></h1>
 
 </div>
 
 
-<p><img src="img/banner_presentacion.png" alt="Banner de Métodos y Simulación Estadística" width="100%" style="display: block; margin: auto;" /></p>
-<p><br/></p>
-<p>Esta unidad se concentra en algunos conceptos básicos de estadística,
+<p>Este curso se concentra en algunos conceptos básicos de estadística,
 el análisis exploratorio de datos y el manejo del software
 <strong>R</strong>. Cada tema se explica con ejemplos y se acompaña de
 código en <strong>R</strong>.</p>
@@ -453,22 +432,19 @@ indicadores</td>
 </tr>
 <tr class="even">
 <td align="center">4</td>
-<td align="left">Procesamiento de datos, casos e informe</td>
-<td align="center">7</td>
+<td align="left">Procesamiento de datos</td>
+<td align="center">4</td>
 </tr>
 </tbody>
 </table>
-<p>Cada página tiene ejemplos con código en <strong>R</strong>, errores
-frecuentes y retos con solución. Se recomienda leer las páginas en orden
-y resolver los retos antes de abrir la solución. La Actividad 1 usa los temas de las
-cuatro semanas, así que conviene leer el enunciado desde la primera
-semana.</p>
+<p>Cada página tiene ejemplos con código en <strong>R</strong> y errores
+frecuentes. Se recomienda leer las páginas en orden.</p>
 <p><br/></p>
 </div>
 <div id="qué-se-necesita-saber-antes-de-empezar" class="section level2">
 <h2><span style="color:#034a94"><strong>¿Qué se necesita saber antes de
 empezar?</strong></span></h2>
-<p>La unidad parte de cero en <strong>R</strong> y en estadística: no se
+<p>El curso parte de cero en <strong>R</strong> y en estadística: no se
 necesita saber programar. Sí ayuda manejar el computador con soltura,
 algunos temas de matemáticas básicas y la lectura de tablas y gráficos
 sencillos. Antes de la primera semana, revise esta lista y resuelva el
@@ -486,7 +462,7 @@ repasar?</strong></span></h3>
 <thead>
 <tr class="header">
 <th align="left">Tema</th>
-<th align="left">Dónde se usa en la unidad</th>
+<th align="left">Dónde se usa en el curso</th>
 <th align="left">Dónde aprender o repasar</th>
 </tr>
 </thead>
@@ -538,7 +514,7 @@ dispersión</a></td>
 </tr>
 <tr class="even">
 <td align="left">Leer tablas y gráficos sencillos</td>
-<td align="left">Toda la unidad</td>
+<td align="left">Todo el curso</td>
 <td align="left"><a href="recurso201.html">Tablas de frecuencia</a> y <a
 href="recurso300.html">Gráficos</a></td>
 </tr>
@@ -561,7 +537,7 @@ son los símbolos que aparecen con más frecuencia:</p>
 <tr class="header">
 <th align="center">Símbolo</th>
 <th align="left">Se lee</th>
-<th align="left">Significado en la unidad</th>
+<th align="left">Significado en el curso</th>
 </tr>
 </thead>
 <tbody>
@@ -629,8 +605,7 @@ class="math inline">\(RIC = Q_3 - Q_1\)</span></td>
 <h3><span style="color:#034a94"><strong>¿Está listo para
 empezar?</strong></span></h3>
 <p>Resuelva estos seis ejercicios sin abrir la solución. No necesita
-<strong>R</strong>: las soluciones muestran cómo se hará cada cálculo en
-la unidad. Si falla uno, repase el tema indicado antes de la primera
+<strong>R</strong>: las soluciones muestran cómo se hará cada cálculo en el curso. Si falla uno, repase el tema indicado antes de la primera
 semana.</p>
 </div>
 <div id="ejercicio-1.-porcentajes"
@@ -870,7 +845,7 @@ queda en una carpeta temporal y <strong>R</strong> no lo encuentra en el
 proyecto.</p></li>
 <li><p>Por lo general, en la carpeta Descargas. La ruta completa se ve
 en las propiedades del archivo (Windows) o en la opción Obtener
-información (Mac). En la unidad se trabaja con proyectos, que evitan
+información (Mac). En el curso se trabaja con proyectos, que evitan
 escribir rutas completas.</p></li>
 </ol>
 <p><strong>Si tuvo dificultad</strong>, repase <a
@@ -880,9 +855,8 @@ en RStudio</a>.</p>
 </div>
 <p><br/></p>
 </div>
-<div id="contenido-de-la-unidad" class="section level2">
-<h2><span style="color:#034a94"><strong>Contenido de la
-unidad</strong></span></h2>
+<div id="contenido-del-curso" class="section level2">
+<h2><span style="color:#034a94"><strong>Contenido del curso</strong></span></h2>
 <ol style="list-style-type: decimal">
 <li><p><strong>Software R</strong></p>
 <ul>
@@ -929,13 +903,6 @@ unidad</strong></span></h2>
 <li><a href="recurso401.html">Organizar los datos</a></li>
 <li><a href="recurso402.html">Datos faltantes</a></li>
 <li><a href="recurso403.html">Transformar variables</a></li>
-</ul>
-<p><br/></p></li>
-<li><p><strong>Casos e informe</strong></p>
-<ul>
-<li><a href="recurso50a.html">Caso 1</a></li>
-<li><a href="recurso51a.html">Caso 2</a></li>
-<li><a href="recurso52a.html">¿Cómo escribir un informe?</a></li>
 </ul>
 <p><br/></p></li>
 <li><p><a

@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Proyecto en RStudio**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -219,13 +218,13 @@ install.packages("renv")    # solo la primera vez
 renv::init()
 ```
 
-**¿Cuándo usarlo?** En trabajos largos, compartidos o que deban repetirse en el futuro, como una tesis. No es necesario en esta unidad.
+**¿Cuándo usarlo?** En trabajos largos, compartidos o que deban repetirse en el futuro, como una tesis. No es necesario en este curso.
 
 <br/>
 
 ## <span style="color:#034a94">**¿Qué es el control de versiones con Git?**</span>
 
-**Git** guarda el historial de cambios de un proyecto, y **GitHub** permite compartirlo. La opción **Version Control** crea un proyecto a partir de un repositorio. Es útil para colaborar y para recuperar versiones anteriores, pero no se requiere en esta unidad. El libro [Happy Git and GitHub for the useR](https://happygitwithr.com/) es una buena guía para empezar.
+**Git** guarda el historial de cambios de un proyecto, y **GitHub** permite compartirlo. La opción **Version Control** crea un proyecto a partir de un repositorio. Es útil para colaborar y para recuperar versiones anteriores, pero no se requiere en este curso. El libro [Happy Git and GitHub for the useR](https://happygitwithr.com/) es una buena guía para empezar.
 
 <br/>
 
@@ -261,140 +260,6 @@ Antes de entregar, compruebe lo siguiente:
 | `could not find function` después de reiniciar | Falta `library()`                      | Cargar el paquete al inicio del script                    |
 | `'\U' used without hex digits`          | La ruta usa `\`                               | Cambiar por `/`                                           |
 | El compañero no puede abrir mis datos   | El `.zip` no incluye la carpeta de datos      | Comprimir toda la carpeta del proyecto                    |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-Para estos retos, <a href="data/proyecto_ventas.zip" download>descargue el proyecto de ejemplo</a>, descomprímalo y abra `proyecto_ventas.Rproj`.
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. ¿Funcionará en otro computador?**</span>
-
-Indique cuáles de estas líneas funcionarán en el computador de un compañero que recibe el proyecto completo:
-
-```{r, eval=FALSE}
-a <- read.csv("C:/Users/Ana/Escritorio/ventas.csv")
-b <- read.csv("data/ventas.csv")
-c <- read.csv("data\ventas.csv")
-d <- read.csv(file.path("data", "ventas.csv"))
-setwd("C:/Users/Ana/Escritorio"); e <- read.csv("ventas.csv")
-```
-
-<details>
-<summary>Ver solución</summary>
-
-- `a`: no, porque es una ruta absoluta.
-- `b`: sí, es una ruta relativa al proyecto.
-- `c`: no. **R** interpreta `\v` como un carácter especial, así que no encuentra el archivo.
-- `d`: sí, también es una ruta relativa.
-- `e`: no, porque `setwd()` depende de una carpeta de otro computador.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Del script a un resultado**</span>
-
-Cree el script `R/02-promedios.R`. Debe leer los datos, calcular las ventas promedio por tienda, ordenarlas de mayor a menor y guardar el resultado en `output/promedio_por_tienda.csv`.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-ventas <- read.csv("data/ventas.csv")
-
-promedio <- aggregate(ventas ~ tienda, data = ventas, FUN = mean)
-promedio <- promedio[order(promedio$ventas, decreasing = TRUE), ]
-promedio
-```
-
-Para guardar el resultado:
-
-```{r, eval=FALSE}
-write.csv(promedio, "output/promedio_por_tienda.csv", row.names = FALSE)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. La ruta rota**</span>
-
-Cree la carpeta `informes`, mueva allí `informe.Rmd` y haga clic en **Knit**. ¿Qué error aparece, por qué ocurre y cuáles son dos formas de corregirlo?
-
-<details>
-<summary>Ver solución</summary>
-
-Aparece `cannot open the connection`. Al generar el documento, las rutas se calculan desde la carpeta del `.Rmd`, y dentro de `informes` no existe `data/ventas.csv`.
-
-Se puede subir un nivel con `..`, o construir la ruta desde la raíz con `here`:
-
-```{r, eval=FALSE}
-ventas <- read.csv("../data/ventas.csv")
-
-ventas <- read.csv(here::here("data", "ventas.csv"))
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Funciona, pero solo hoy**</span>
-
-Un estudiante ejecutó en la consola `ventas <- read.csv("data/ventas.csv")` y `library(dplyr)`, y luego guardó solo este script. Explique por qué funciona ahora, por qué fallará al reiniciar **R** y cómo corregirlo.
-
-```{r, eval=FALSE}
-ventas |>
-  group_by(tienda) |>
-  summarise(total = sum(ventas))
-```
-
-<details>
-<summary>Ver solución</summary>
-
-Funciona porque el objeto y el paquete siguen activos en la sesión. Al reiniciar **R**, ninguno de los dos existe. El script debe incluir todo lo que necesita:
-
-```{r, eval=FALSE}
-library(dplyr)
-
-ventas <- read.csv("data/ventas.csv")
-
-ventas |>
-  group_by(tienda) |>
-  summarise(total = sum(ventas))
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Ordene el proyecto**</span>
-
-Proponga una organización y mejores nombres para estos archivos: `Untitled1.R`, `grafico final.png`, `datos (1).xlsx`, `informe entrega.Rmd` y `limpieza nueva.R`.
-
-<details>
-<summary>Ver solución</summary>
-
-Una posible organización es la siguiente:
-
-```
-proyecto/
-├── proyecto.Rproj
-├── informe_entrega.Rmd
-├── data/
-│   └── datos_originales.xlsx
-├── R/
-│   ├── 01-limpieza.R
-│   └── 02-analisis.R
-└── output/
-    └── grafico_final.png
-```
-
-El nombre de `Untitled1.R` depende de lo que haga el script. Primero hay que abrirlo y revisar su contenido.
-
-</details>
-</div>
 
 <br/>
 

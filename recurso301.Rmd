@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Qué tipos de gráficos existen?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -154,9 +153,9 @@ Para estudiar la relación entre dos variables se combinan una tabla o un indica
 | Cualitativa y cualitativa         | Tabla cruzada con porcentajes por fila, con `prop.table()` | Barras agrupadas o apiladas   | [Variables categóricas](recurso302.html) |
 | Cualitativa de dos categorías, como sí o no, según grupos | Porcentaje de "sí" en cada grupo, con `tapply()` | Barras con el porcentaje, de 0 a 100 % | [Variables categóricas](recurso302.html#cómo-comparar-una-proporción-entre-grupos) |
 | Cuantitativa según una cualitativa | Mediana, RIC, media y desviación estándar por grupo, con `tapply()` o `aggregate()` | Cajas o densidades por grupo | [Indicadores de centro](recurso203.html), [de dispersión](recurso205.html) y [Variable numérica](recurso303.html) |
-| Cuantitativa y cuantitativa       | En esta unidad, ninguno                                    | Dispersión                    | [Relaciones y cambios en el tiempo](recurso304.html) |
+| Cuantitativa y cuantitativa       | En este curso, ninguno                                     | Dispersión                    | [Relaciones y cambios en el tiempo](recurso304.html) |
 
-La relación entre dos variables cuantitativas se mide con el **coeficiente de correlación**, que se estudia en la Unidad 3. En esta unidad basta el gráfico de dispersión.
+La relación entre dos variables cuantitativas se mide con el **coeficiente de correlación**, que no se estudia en este curso. Aquí basta el gráfico de dispersión.
 
 <br/>
 
@@ -194,57 +193,6 @@ Cada página presenta los gráficos más usados, con su uso correcto, su interpr
 | Se escoge el gráfico antes de tener la pregunta           | Se parte del gráfico y no del mensaje                  | Escribir primero la pregunta que se quiere responder         |
 | Se confunde el gráfico de barras con el histograma        | Los dos usan rectángulos                               | Barras para categorías, histograma para una variable numérica |
 | Se usa una barra para resumir muchos valores por grupo    | La barra oculta la distribución del grupo              | Usar un gráfico de cajas                                     |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Del propósito al gráfico**</span>
-
-Indique a qué familia de From Data to Viz pertenece cada pregunta y qué gráfico usaría:
-
-- ¿Qué porcentaje de corredores corresponde a cada sexo?
-- ¿Cómo se distribuye la edad de los corredores?
-- ¿La edad se relaciona con el tiempo de carrera?
-
-<details>
-<summary>Ver solución</summary>
-
-- Parte de un todo: barras o torta, porque los porcentajes suman el total.
-- Distribución: histograma, densidad o cajas, porque la edad es numérica.
-- Correlación: dispersión, porque son dos variables numéricas.
-
-</details>
-
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Usar From Data to Viz**</span>
-
-Se quiere comparar el tiempo de carrera de hombres y mujeres. Lea la [página del gráfico de barras](https://www.data-to-viz.com/graph/barplot) y explique por qué no conviene usar una barra por sexo. Después haga un gráfico más adecuado e interprételo.
-
-<details>
-<summary>Ver solución</summary>
-
-Cada sexo tiene muchos valores de tiempo. La página advierte que, con varios valores por grupo, conviene un gráfico como el de cajas o el de violín.
-
-```{r fig-reto2, fig.width=8, fig.height=3.4, fig.cap="Tiempo de carrera por sexo", fig.alt="Gráfico de cajas horizontal: la mediana de los hombres es cercana a 60 minutos y la de las mujeres cercana a 69", out.width="100%"}
-carrera <- data.frame(sexo = CarreraLuz22$sex, minutos = CarreraLuz22$timerun / 60)
-
-ggplot(carrera, aes(x = minutos, y = sexo)) +
-  geom_boxplot(fill = "#D8ECF7", color = "#034A94") +
-  scale_x_continuous(limits = c(0, 180), breaks = seq(0, 180, 30), expand = c(0, 0)) +
-  labs(x = "Tiempo de carrera (minutos)", y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))
-```
-
-Los hombres tienen una mediana cercana a 60 minutos y las mujeres cercana a 69 minutos.
-
-</details>
-
-</div>
 
 <br/>
 

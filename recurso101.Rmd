@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Objetos en R**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -276,7 +275,7 @@ Una **lista** es una colección ordenada que puede contener objetos de cualquier
 
 ```{r}
 curso <- list(
-  nombre = "Métodos y Simulación Estadística",
+  nombre = "Introducción a R",
   notas  = c(3.5, 4.2, 4.8),
   activo = TRUE
 )
@@ -609,112 +608,6 @@ Usar `=` en lugar de `==` en una comparación:
 ```{r, error=TRUE}
 estudiantes[estudiantes$edad = 21, ]
 ```
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Datos faltantes en un vector**</span>
-
-Para el vector `ventas <- c(120, 85, NA, 240, 60)`, calcule la media sin el dato faltante, cuente los valores mayores que 100 y halle su proporción entre los datos observados.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-ventas <- c(120, 85, NA, 240, 60)
-mean(ventas, na.rm = TRUE)
-sum(ventas > 100, na.rm = TRUE)
-mean(ventas > 100, na.rm = TRUE)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Un factor ordenado**</span>
-
-Cree un factor ordenado con los valores `"Bajo"`, `"Alto"`, `"Medio"`, `"Bajo"` y los niveles Bajo, Medio y Alto. Construya su tabla de frecuencias.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-nivel <- factor(c("Bajo", "Alto", "Medio", "Bajo"),
-                levels = c("Bajo", "Medio", "Alto"), ordered = TRUE)
-table(nivel)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Resultados de un modelo**</span>
-
-Ajuste `lm(mpg ~ hp, data = mtcars)` y guárdelo en un objeto. Extraiga la pendiente, los primeros tres residuales y el $R^2$.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-ajuste <- lm(mpg ~ hp, data = mtcars)
-ajuste$coefficients["hp"]
-ajuste$residuals[1:3]
-summary(ajuste)$r.squared
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Cálculos por columna**</span>
-
-Con la base `mtcars`, calcule la media de cada columna con `apply()` y con `colMeans()`. Luego use `sapply()` para obtener el coeficiente de variación de cada columna, y `tapply()` para obtener la mediana de `hp` según `cyl`.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-apply(mtcars, 2, mean)
-colMeans(mtcars)
-sapply(mtcars, \(x) sd(x) / mean(x) * 100)
-tapply(mtcars$hp, mtcars$cyl, median)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Una simulación con replicate()**</span>
-
-Con `replicate()`, simule 2,000 muestras de tamaño 50 de una distribución uniforme entre 0 y 1. Guarde la mediana de cada muestra y calcule su media y su desviación estándar. Use `set.seed(1)`.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-set.seed(1)
-medianas <- replicate(2000, median(runif(50)))
-mean(medianas)
-sd(medianas)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 6. ¿Por qué cambia el tipo de dato?**</span>
-
-¿Por qué `c(1, "2") + 1` produce un error, mientras que `c(1, TRUE) + 1` funciona? ¿Qué devuelve `class(iris[, 1])` y qué devuelve `class(iris[1])`?
-
-<details>
-<summary>Ver solución</summary>
-
-El primer vector se convierte a texto y el segundo a numérico. `iris[, 1]` devuelve un vector numérico, mientras que `iris[1]` devuelve un data frame con una columna.
-
-</details>
-</div>
 
 <br/>
 

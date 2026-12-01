@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Cómo graficar variables categóricas?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Cómo
 graficar variables categóricas?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -986,124 +966,6 @@ extremo</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-qué-orden-lleva"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. ¿Qué orden
-lleva?</strong></span></h3>
-<p>Indique en qué orden pondría las barras de estas variables:
-nacionalidad, estrato, número de habitaciones y tipo de vivienda.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>La nacionalidad y el tipo de vivienda son nominales, así que van de
-mayor a menor frecuencia. El estrato es ordinal y el número de
-habitaciones es cuantitativo discreto, así que conservan su orden de
-menor a mayor.</p>
-</details>
-</div>
-<div id="reto-2.-una-escala-de-evaluación"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Una escala de
-evaluación</strong></span></h3>
-<p>En la evaluación de un proceso de inducción, las respuestas fueron:
-Muy regular 5, Regular 13, Bueno 30, Muy bueno 52 y Excelente 35. Haga
-un gráfico de barras en porcentaje, con las categorías en el orden de la
-escala, e interprételo.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>La función <code>factor()</code> con <code>levels</code> fija el
-orden de las categorías.</p>
-<pre class="r"><code>escala &lt;- c(&quot;Muy regular&quot;, &quot;Regular&quot;, &quot;Bueno&quot;, &quot;Muy bueno&quot;, &quot;Excelente&quot;)
-evaluacion &lt;- data.frame(
-  respuesta = factor(escala, levels = escala),
-  frecuencia = c(5, 13, 30, 52, 35)
-)
-evaluacion$porcentaje &lt;- round(100 * evaluacion$frecuencia / sum(evaluacion$frecuencia), 1)
-
-ggplot(evaluacion, aes(x = respuesta, y = porcentaje)) +
-  geom_col(fill = &quot;#034A94&quot;, width = 0.7) +
-  geom_text(aes(label = paste0(porcentaje, &quot; %&quot;)), vjust = -0.5, size = 4.8) +
-  scale_y_continuous(limits = c(0, 50), breaks = seq(0, 50, 10), expand = c(0, 0)) +
-  labs(x = NULL, y = &quot;Porcentaje de respuestas&quot;) +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.x = element_blank(), plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso302_files/figure-html/fig-reto2-1.png" alt="Barras en el orden de la escala: Muy regular 3.7 por ciento, Regular 9.6, Bueno 22.2, Muy bueno 38.5 y Excelente 25.9" width="100%" />
-<p class="caption">
-Resultados de la evaluación
-</p>
-</div>
-<p>La respuesta más frecuente fue Muy bueno, con 38.5 %. Sumadas, Muy
-bueno y Excelente llegan a 64.4 %.</p>
-</details>
-</div>
-<div id="reto-3.-agrupar-en-otras"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Agrupar en
-Otras</strong></span></h3>
-<p>Con la variable <code>origen</code> de <code>CarreraLuz22</code>,
-deje Cali, Jamundi y Palmira, y agrupe los demás lugares en Otras. Antes
-quite las tildes. Calcule los porcentajes y diga si se cumplen las
-condiciones para usar una torta.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>origen &lt;- chartr(&quot;áéíóú&quot;, &quot;aeiou&quot;, CarreraLuz22$origen)
-grupo &lt;- ifelse(origen %in% c(&quot;Cali&quot;, &quot;Jamundi&quot;, &quot;Palmira&quot;), origen, &quot;Otras&quot;)
-round(100 * prop.table(table(grupo)), 1)</code></pre>
-<pre><code>grupo
-   Cali Jamundi   Otras Palmira 
-   86.9     3.0     8.3     1.9 </code></pre>
-<p>Se cumplen: son cuatro categorías, el total es el número de
-corredores y Cali domina con claridad.</p>
-</details>
-</div>
-<div id="reto-4.-quién-es-el-100"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. ¿Quién es el 100
-%?</strong></span></h3>
-<p>Haga un gráfico de barras apiladas del porcentaje de hombres y
-mujeres dentro de cada categoría de corredor. ¿En qué categoría es menor
-la participación de las mujeres?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Aquí el 100 % es cada categoría, por lo que se usa
-<code>margin = 2</code>.</p>
-<pre class="r"><code>por_categoria &lt;- as.data.frame(100 * prop.table(sexo_categoria, margin = 2))
-names(por_categoria) &lt;- c(&quot;sexo&quot;, &quot;categoria&quot;, &quot;porcentaje&quot;)
-
-ggplot(por_categoria, aes(x = porcentaje, y = categoria, fill = sexo)) +
-  geom_col(position = position_stack(reverse = TRUE), color = &quot;white&quot;, width = 0.75) +
-  geom_text(aes(label = round(porcentaje, 1)),
-            position = position_stack(vjust = 0.5, reverse = TRUE),
-            color = &quot;white&quot;, size = 4.2) +
-  scale_fill_manual(values = c(&quot;Hombre&quot; = &quot;#0072B2&quot;, &quot;Mujer&quot; = &quot;#D55E00&quot;)) +
-  scale_x_continuous(breaks = seq(0, 100, 20), expand = c(0, 0)) +
-  scale_y_discrete(limits = rev) +
-  labs(x = &quot;Porcentaje dentro de la categoría&quot;, y = NULL, fill = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.y = element_blank(), legend.position = &quot;top&quot;,
-        plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso302_files/figure-html/fig-reto4-1.png" alt="Barras apiladas horizontales al 100 por ciento; las mujeres son 42.6 por ciento en Abierta y 21.6 en Veteranos C" width="100%" />
-<p class="caption">
-Composición por sexo de cada categoría
-</p>
-</div>
-<p>La participación de las mujeres es menor en Veteranos C, con 21.6
-%.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

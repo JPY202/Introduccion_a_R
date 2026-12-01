@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Tablas de frecuencia</title>
@@ -334,7 +333,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -456,24 +455,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -491,7 +472,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>Tablas
 de frecuencia</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -1355,124 +1335,6 @@ n\)</span></td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-satisfacción-con-un-servicio"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Satisfacción con un
-servicio</strong></span></h3>
-<p>Una encuesta sobre el servicio de alimentación y bebidas de una
-aerolínea obtuvo estas respuestas: Muy regular, 12,837; Regular, 21,988;
-Bueno, 22,300; Muy bueno, 24,466; y Excelente, 22,313. Construya la
-tabla de frecuencias. ¿Qué porcentaje respondió Regular o Muy
-regular?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>La variable es ordinal, así que se conserva el orden y se
-acumula:</p>
-<pre class="r"><code>ni &lt;- c(12837, 21988, 22300, 24466, 22313)
-respuestas &lt;- data.frame(
-  nivel = c(&quot;Muy regular&quot;, &quot;Regular&quot;, &quot;Bueno&quot;, &quot;Muy bueno&quot;, &quot;Excelente&quot;),
-  ni = ni,
-  fi = round(100 * ni / sum(ni), 2),
-  Ni = cumsum(ni),
-  Fi = round(100 * cumsum(ni) / sum(ni), 2)
-)
-respuestas</code></pre>
-<pre><code>        nivel    ni    fi     Ni     Fi
-1 Muy regular 12837 12.35  12837  12.35
-2     Regular 21988 21.16  34825  33.52
-3       Bueno 22300 21.46  57125  54.98
-4   Muy bueno 24466 23.55  81591  78.53
-5   Excelente 22313 21.47 103904 100.00</code></pre>
-<p>El 33.52 % respondió Regular o Muy regular. Es el valor de <span
-class="math inline">\(F_2\)</span>.</p>
-</details>
-</div>
-<div id="reto-2.-se-puede-acumular"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. ¿Se puede
-acumular?</strong></span></h3>
-<p>Indique si tiene sentido calcular <span
-class="math inline">\(F_i\)</span> en estas variables: zona de la
-ciudad, estrato, número de baños y barrio.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Tiene sentido en estrato y número de baños, porque sus valores tienen
-orden. No lo tiene en zona ni en barrio, porque son nominales: el
-resultado dependería del orden en que se escriban las filas.</p>
-</details>
-</div>
-<div id="reto-3.-limpie-y-resuma"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Limpie y
-resuma</strong></span></h3>
-<p>Construya la tabla de frecuencias de <code>tipo</code> de
-<code>vivienda_faltantes</code> después de unificar las categorías. ¿Qué
-porcentaje de las viviendas con dato son apartamentos?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>tipo &lt;- tolower(vivienda_faltantes$tipo)
-tipo[tipo == &quot;apto&quot;] &lt;- &quot;apartamento&quot;
-
-round(100 * prop.table(table(tipo)), 2)</code></pre>
-<pre><code>tipo
-apartamento        casa 
-      61.32       38.68 </code></pre>
-</details>
-</div>
-<div id="reto-4.-edades-de-los-atletas"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. Edades de los
-atletas</strong></span></h3>
-<p>Construya la tabla de frecuencias de <code>edad</code> en
-<code>CarreraLuz22</code>, con clases de 10 años entre 10 y 80, usando
-<code>cut()</code> y la función <code>tabla_frecuencias()</code>. ¿Qué
-porcentaje de atletas tiene 40 años o menos?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>clases_edad &lt;- cut(CarreraLuz22$edad, breaks = seq(10, 80, by = 10))
-tabla_frecuencias(clases_edad)</code></pre>
-<pre><code>    valor  ni    fi   Ni     Fi
-1 (10,20]  48  2.50   48   2.50
-2 (20,30] 497 25.86  545  28.36
-3 (30,40] 719 37.41 1264  65.76
-4 (40,50] 397 20.66 1661  86.42
-5 (50,60] 194 10.09 1855  96.51
-6 (60,70]  57  2.97 1912  99.48
-7 (70,80]  10  0.52 1922 100.00</code></pre>
-<p>El porcentaje es el valor de <code>Fi</code> en la clase <span
-class="math inline">\((30, 40]\)</span>: 65.76 %.</p>
-</details>
-</div>
-<div id="reto-5.-encuentre-el-error"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 5. Encuentre el
-error</strong></span></h3>
-<p>Una tabla del Mundial de Catar 2022 registra 5, 5, 13, 4, 0 y 4
-equipos por confederación. Compruebe si cumple <span
-class="math inline">\(\sum n_i = n\)</span>, con <span
-class="math inline">\(n = 32\)</span>. ¿Qué concluye?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>sum(c(5, 5, 13, 4, 0, 4))</code></pre>
-<pre><code>[1] 31</code></pre>
-<p>La suma es 31, así que falta un equipo. En la tabla correcta, Asia
-tiene 6 equipos, no 5. Por eso conviene comprobar siempre esa suma.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

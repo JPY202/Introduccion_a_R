@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Cómo transformar variables?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Cómo
 transformar variables?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -778,70 +758,6 @@ frecuentes</strong></span></h2>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-construir-una-variable"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Construir una
-variable</strong></span></h3>
-<p>Cree la variable <code>banios_hab</code>, con el número de baños por
-habitación. ¿Qué problema tiene si <code>habitac</code> vale cero?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>viviendas &lt;- mutate(viviendas, banios_hab = banios / habitac)
-sum(viviendas$habitac == 0, na.rm = TRUE)</code></pre>
-<pre><code>[1] 66</code></pre>
-<pre class="r"><code>sum(is.infinite(viviendas$banios_hab))</code></pre>
-<pre><code>[1] 31</code></pre>
-<p>Dividir entre cero da <code>Inf</code> o <code>NaN</code>. Esos
-registros se revisan antes de usar la variable.</p>
-</details>
-</div>
-<div id="reto-2.-comparar-con-valores-z"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Comparar con valores
-z</strong></span></h3>
-<p>Estandarice el precio de las viviendas dentro de cada estrato. Una
-vivienda de estrato 3 cuesta 500 millones y una de estrato 6 cuesta 800.
-¿Cuál es más costosa frente a su estrato?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>z_estrato &lt;- function(e, valor) {
-  grupo &lt;- viviendas$preciom[viviendas$estrato == e]
-  (valor - mean(grupo, na.rm = TRUE)) / sd(grupo, na.rm = TRUE)
-}
-
-round(c(estrato3 = z_estrato(3, 500), estrato6 = z_estrato(6, 800)), 2)</code></pre>
-<pre><code>estrato3 estrato6 
-    2.16     0.00 </code></pre>
-<p>La vivienda de estrato 3 está muy por encima del promedio de su
-estrato, mientras que la de estrato 6 está cerca del suyo.</p>
-</details>
-</div>
-<div id="reto-3.-elegir-la-transformación"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. Elegir la
-transformación</strong></span></h3>
-<p>Calcule la asimetría de <code>areaconst</code> y de su logaritmo.
-¿Qué transformación usaría para reducir la asimetría?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>area &lt;- na.omit(viviendas$areaconst)
-round(c(area = skewness(area), logaritmo = skewness(log(area))), 2)</code></pre>
-<pre><code>     area logaritmo 
-     2.69      0.51 </code></pre>
-<p>El logaritmo, porque reduce la asimetría. Estandarizar o normalizar
-no la cambiaría.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

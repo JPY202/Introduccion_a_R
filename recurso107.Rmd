@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Qué son las funciones apply, lapply y sapply?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -252,7 +251,7 @@ Un orden de preferencia razonable es el siguiente:
 2. Usar `sapply()`, `vapply()` o `lapply()` si se aplica una sola función a cada elemento.
 3. Usar `for` si la tarea tiene varios pasos o cada iteración depende de la anterior.
 
-El paquete [`purrr`](https://purrr.tidyverse.org/) ofrece una alternativa a esta familia. Su función `map()` trabaja como `lapply()`, y variantes como `map_dbl()` garantizan el tipo de resultado, como `vapply()`. Puede ser útil si se trabaja con el *tidyverse*, pero no se requiere en esta unidad.
+El paquete [`purrr`](https://purrr.tidyverse.org/) ofrece una alternativa a esta familia. Su función `map()` trabaja como `lapply()`, y variantes como `map_dbl()` garantizan el tipo de resultado, como `vapply()`. Puede ser útil si se trabaja con el *tidyverse*, pero no se requiere en este curso.
 
 <br/>
 
@@ -264,45 +263,6 @@ El paquete [`purrr`](https://purrr.tidyverse.org/) ofrece una alternativa a esta
 | `apply()` no calcula con un data frame            | Alguna columna es de texto y todo se vuelve carácter   | Seleccionar solo columnas numéricas              |
 | Se esperaba un vector y salió una lista           | Se usó `lapply()`, o `sapply()` no pudo simplificar    | Usar `sapply()`, o revisar el largo de los resultados |
 | Se confunden filas y columnas                     | `MARGIN` quedó invertido                               | `MARGIN = 1` filas y `MARGIN = 2` columnas       |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Por filas y por columnas**</span>
-
-Con `m <- matrix(1:12, nrow = 3)`, calcule el máximo de cada fila y la media de cada columna.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-m <- matrix(1:12, nrow = 3)
-apply(m, MARGIN = 1, FUN = max)
-apply(m, MARGIN = 2, FUN = mean)
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. lapply o sapply**</span>
-
-Calcule la mediana de las cuatro columnas numéricas de `iris` con `lapply()` y con `sapply()`. ¿En qué se diferencian los resultados?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-lapply(iris[, 1:4], median)
-sapply(iris[, 1:4], median)
-```
-
-`lapply()` devuelve una lista, y `sapply()` la simplifica a un vector.
-
-</details>
-</div>
 
 <br/>
 

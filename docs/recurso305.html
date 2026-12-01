@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> ¿Qué otros gráficos existen?</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94"> <strong>¿Qué
 otros gráficos existen?</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -814,96 +794,6 @@ gráficos existen?</a></td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-cambiar-el-orden"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Cambiar el
-orden</strong></span></h3>
-<p>Cambie el orden de las columnas de <code>indicadores</code> y vuelva
-a dibujar el radar. ¿Cambiaron los datos? ¿Cambió la forma?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Los datos son los mismos, pero la forma cambia. Por eso la forma de
-un radar no debe interpretarse por sí sola.</p>
-<pre class="r"><code>reordenado &lt;- indicadores[, c(&quot;Rendimiento&quot;, &quot;Ambiente&quot;, &quot;Equilibrio&quot;, &quot;Satisfacción&quot;, &quot;Educación&quot;)]
-
-radarchart(reordenado, pcol = colores, plty = 1:3, plwd = 3, cglcol = &quot;gray70&quot;,
-           cglty = 1, axistype = 1, seg = 3, caxislabels = 1:4, axislabcol = &quot;gray30&quot;)
-legend(&quot;topright&quot;, legend = c(&quot;IyD&quot;, &quot;RH&quot;, &quot;Ventas&quot;), col = colores, lty = 1:3,
-       lwd = 3, bty = &quot;n&quot;)</code></pre>
-<div class="figure">
-<img src="recurso305_files/figure-html/fig-reto1-1.png" alt="Radar con los mismos datos y polígonos de otra forma" width="85%" />
-<p class="caption">
-El mismo radar con otro orden de los ejes
-</p>
-</div>
-</details>
-</div>
-<div id="reto-2.-comparar-en-el-mapa"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Comparar en el
-mapa</strong></span></h3>
-<p>Haga el mapa de puntos por zona en lugar de estrato, con un solo
-panel y un color por zona. ¿Las zonas se ven separadas?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>zonas &lt;- subset(ubicacion, !is.na(zona))
-
-ggplot(zonas, aes(x = lon, y = lat, color = zona)) +
-  geom_point(alpha = 0.4, size = 0.7) +
-  scale_color_manual(values = unname(palette.colors(6, &quot;Okabe-Ito&quot;)[2:6])) +
-  guides(color = guide_legend(override.aes = list(size = 3, alpha = 1))) +
-  coord_quickmap() +
-  labs(x = &quot;Longitud&quot;, y = &quot;Latitud&quot;, color = NULL) +
-  theme_minimal(base_size = 13)</code></pre>
-<div class="figure">
-<img src="recurso305_files/figure-html/fig-reto2-1.png" alt="Mapa de puntos con cinco colores, uno por zona, que forman áreas separadas" width="85%" />
-<p class="caption">
-Ubicación de las viviendas por zona
-</p>
-</div>
-<p>Las zonas ocupan áreas diferentes, aunque hay puntos de una zona
-dentro de otra. Antes de usarlos, convendría revisar esos puntos.</p>
-</details>
-</div>
-<div id="reto-3.-de-la-nube-a-las-barras"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. De la nube a las
-barras</strong></span></h3>
-<p>Haga un gráfico de barras horizontales con los diez barrios más
-frecuentes, usando la tabla <code>barrios</code>. ¿Qué información da
-que la nube no da?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>diez &lt;- as.data.frame(barrios[1:10])
-names(diez) &lt;- c(&quot;barrio&quot;, &quot;viviendas&quot;)
-
-ggplot(diez, aes(x = viviendas, y = reorder(barrio, viviendas))) +
-  geom_col(fill = &quot;#034A94&quot;, width = 0.7) +
-  geom_text(aes(label = viviendas), hjust = -0.2, size = 4.5) +
-  scale_x_continuous(limits = c(0, 1200), breaks = seq(0, 1200, 200), expand = c(0, 0)) +
-  labs(x = &quot;Número de viviendas&quot;, y = NULL) +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.major.y = element_blank(), plot.margin = margin(10, 20, 5, 5))</code></pre>
-<div class="figure">
-<img src="recurso305_files/figure-html/fig-reto3-1.png" alt="Barras horizontales ordenadas; Valle del Lili tiene 1009 viviendas y le siguen Ciudad Jardín con 540 y Pance con 412" width="100%" />
-<p class="caption">
-Los diez barrios con más viviendas
-</p>
-</div>
-<p>Las barras dan la frecuencia exacta y permiten ordenar los
-barrios.</p>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">

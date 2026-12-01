@@ -1,5 +1,5 @@
 ---
-title: <span style="color:#034a94"> **Unidad 1. Análisis exploratorio de datos con R**</span>
+title: <span style="color:#034a94"> **Introducción a R**</span>
 output:
   html_document:
     toc: no
@@ -11,13 +11,7 @@ output:
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, comment = NA)
 ```
 
-```{r, out.width="100%", fig.align="center", fig.alt="Banner de Métodos y Simulación Estadística"}
-knitr::include_graphics("img/banner_presentacion.png")
-```
-
-<br/>
-
-Esta unidad se concentra en algunos conceptos básicos de estadística, el análisis exploratorio de datos y el manejo del software **R**. Cada tema se explica con ejemplos y se acompaña de código en **R**.
+Este curso se concentra en algunos conceptos básicos de estadística, el análisis exploratorio de datos y el manejo del software **R**. Cada tema se explica con ejemplos y se acompaña de código en **R**.
 
 <br/>
 
@@ -28,21 +22,21 @@ Esta unidad se concentra en algunos conceptos básicos de estadística, el anál
 | 1 | Software R | 8 |
 | 2 | Análisis de datos: conceptos, tablas de frecuencia e indicadores | 7 |
 | 3 | Gráficos | 7 |
-| 4 | Procesamiento de datos, casos e informe | 7 |
+| 4 | Procesamiento de datos | 4 |
 
-Cada página tiene ejemplos con código en **R**, errores frecuentes y retos con solución. Se recomienda leer las páginas en orden y resolver los retos antes de abrir la solución. La Actividad 1 usa los temas de las cuatro semanas, así que conviene leer el enunciado desde la primera semana.
+Cada página tiene ejemplos con código en **R** y errores frecuentes. Se recomienda leer las páginas en orden.
 
 <br/>
 
 ## <span style="color:#034a94">**¿Qué se necesita saber antes de empezar?**</span>
 
-La unidad parte de cero en **R** y en estadística: no se necesita saber programar. Sí ayuda manejar el computador con soltura, algunos temas de matemáticas básicas y la lectura de tablas y gráficos sencillos. Antes de la primera semana, revise esta lista y resuelva el diagnóstico.
+El curso parte de cero en **R** y en estadística: no se necesita saber programar. Sí ayuda manejar el computador con soltura, algunos temas de matemáticas básicas y la lectura de tablas y gráficos sencillos. Antes de la primera semana, revise esta lista y resuelva el diagnóstico.
 
 <br/>
 
 ### <span style="color:#034a94">**¿Qué temas conviene repasar?**</span>
 
-| Tema | Dónde se usa en la unidad | Dónde aprender o repasar |
+| Tema | Dónde se usa en el curso | Dónde aprender o repasar |
 |:-----|:--------------------------|:-------------------------|
 | Instalar programas en su computador | Instalar **R**, **RStudio** y paquetes | [¿Cómo instalar R y RStudio?](recurso100.html#cómo-instalar-r-y-rstudio) y [Paquetes](recurso104.html) |
 | Carpetas, rutas y archivos comprimidos (.zip) | Proyectos, importación de datos y entregas | [Proyecto en RStudio](recurso103.html#qué-son-el-directorio-de-trabajo-y-las-rutas) |
@@ -51,7 +45,7 @@ La unidad parte de cero en **R** y en estadística: no se necesita saber program
 | Punto decimal (en **R** se escribe 3.5, no 3,5) | Todo el código | [Objetos en R](recurso101.html) |
 | Sumatoria ($\sum$) y subíndices ($x_1, \ldots, x_n$) | Fórmulas de los indicadores | [Indicadores de centro](recurso203.html) |
 | Potencias, raíces y orden de las operaciones | Varianza y desviación estándar | [Indicadores de dispersión](recurso205.html) |
-| Leer tablas y gráficos sencillos | Toda la unidad | [Tablas de frecuencia](recurso201.html) y [Gráficos](recurso300.html) |
+| Leer tablas y gráficos sencillos | Todo el curso | [Tablas de frecuencia](recurso201.html) y [Gráficos](recurso300.html) |
 
 <br/>
 
@@ -59,7 +53,7 @@ La unidad parte de cero en **R** y en estadística: no se necesita saber program
 
 Muchas dificultades vienen de la notación y no del concepto. Estos son los símbolos que aparecen con más frecuencia:
 
-| Símbolo | Se lee | Significado en la unidad |
+| Símbolo | Se lee | Significado en el curso |
 |:-------:|:-------|:-------------------------|
 | $n$, $N$ | n, N | Tamaño de la muestra y de la población |
 | $x_i$ | x sub i | Valor de la variable en la observación $i$ |
@@ -75,7 +69,7 @@ Muchas dificultades vienen de la notación y no del concepto. Estos son los sím
 
 ### <span style="color:#034a94">**¿Está listo para empezar?**</span>
 
-Resuelva estos seis ejercicios sin abrir la solución. No necesita **R**: las soluciones muestran cómo se hará cada cálculo en la unidad. Si falla uno, repase el tema indicado antes de la primera semana.
+Resuelva estos seis ejercicios sin abrir la solución. No necesita **R**: las soluciones muestran cómo se hará cada cálculo en el curso. Si falla uno, repase el tema indicado antes de la primera semana.
 
 <div class="content-box-yellow">
 ### <span style="color:#686868">**Ejercicio 1. Porcentajes**</span>
@@ -214,7 +208,7 @@ a. `3.5` y `1200000`. **R** usa punto decimal y no admite separadores de miles: 
 
 b. Descomprimir el archivo y guardar `ventas.xlsx` en la carpeta del proyecto. Si se abre desde la vista del .zip, el archivo queda en una carpeta temporal y **R** no lo encuentra en el proyecto.
 
-c. Por lo general, en la carpeta Descargas. La ruta completa se ve en las propiedades del archivo (Windows) o en la opción Obtener información (Mac). En la unidad se trabaja con proyectos, que evitan escribir rutas completas.
+c. Por lo general, en la carpeta Descargas. La ruta completa se ve en las propiedades del archivo (Windows) o en la opción Obtener información (Mac). En el curso se trabaja con proyectos, que evitan escribir rutas completas.
 
 **Si tuvo dificultad**, repase [Proyecto en RStudio](recurso103.html#qué-son-el-directorio-de-trabajo-y-las-rutas).
 
@@ -223,7 +217,7 @@ c. Por lo general, en la carpeta Descargas. La ruta completa se ve en las propie
 
 <br/>
 
-## <span style="color:#034a94">**Contenido de la unidad**</span>
+## <span style="color:#034a94">**Contenido del curso**</span>
 
 1.  **Software R**
 
@@ -271,14 +265,6 @@ c. Por lo general, en la carpeta Descargas. La ruta completa se ve en las propie
 
     <br/>
 
-5.  **Casos e informe**
-
-    - [Caso 1](recurso50a.html)
-    - [Caso 2](recurso51a.html)
-    - [¿Cómo escribir un informe?](recurso52a.html)
-
-    <br/>
-
-6.  [**Referencias**](recurso60a.html)
+5.  [**Referencias**](recurso60a.html)
 
 <br/><br/>

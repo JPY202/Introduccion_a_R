@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **¿Cómo graficar relaciones y cambios en el tiempo?**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -137,93 +136,6 @@ ggplot(inflacion, aes(x = anio, y = variacion)) +
 | Los puntos de una serie no muestran la secuencia         | Falta unir los puntos                                  | Agregar `geom_line()`                                        |
 | `geom_path: Each group consists of only one observation` | La variable del eje horizontal es un factor            | Usar `aes(group = 1)` o una variable numérica                |
 | Demasiadas líneas                                        | Se dibujan todas con la misma importancia              | Resaltar una serie o usar paneles                            |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. ¿Qué patrón ve?**</span>
-
-Haga un gráfico de dispersión de la edad y el tiempo de carrera, en minutos, de las mujeres. Describa el patrón.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r fig-reto1, fig.width=8, fig.height=4.4, fig.cap="Edad y tiempo de las corredoras", fig.alt="Nube de puntos sin forma clara", out.width="100%"}
-corredoras <- subset(CarreraLuz22, sex == "Mujer")
-corredoras$minutos <- corredoras$timerun / 60
-
-ggplot(corredoras, aes(x = edad, y = minutos)) +
-  geom_point(color = "#034A94", alpha = 0.4) +
-  scale_x_continuous(limits = c(10, 80), breaks = seq(10, 80, 10), expand = c(0, 0)) +
-  scale_y_continuous(limits = c(30, 120), breaks = seq(30, 120, 15), expand = c(0, 0)) +
-  labs(x = "Edad (años)", y = "Tiempo (minutos)") +
-  theme_minimal(base_size = 14) +
-  theme(plot.margin = margin(10, 20, 5, 5))
-```
-
-La nube no tiene una dirección clara: en casi todas las edades hay tiempos altos y bajos.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Identificar los elementos**</span>
-
-Observe la figura de la variación anual del IPC. Indique cuál es el eje de valores, cuál es el eje de conceptos y cuál es la fuente. ¿Por qué esta figura no necesita leyenda?
-
-<details>
-<summary>Ver solución</summary>
-
-El eje de valores es el vertical, con la variación anual en porcentaje. El eje de conceptos es el horizontal, con los años. La fuente es el DANE. No necesita leyenda porque solo tiene una línea.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Niveles de lectura**</span>
-
-Con la figura de la variación anual del IPC, escriba una frase para cada [nivel de lectura](recurso300.html).
-
-<details>
-<summary>Ver solución</summary>
-
-Estas son respuestas posibles:
-
-- **Leer entre los datos:** en 2022 la variación anual fue de 13.12 %.
-- **Leer dentro de los datos:** entre 2020 y 2022 la variación aumentó en 11.51 puntos porcentuales.
-- **Leer más allá de los datos:** la figura no permite saber el valor de 2026; para estimarlo se necesitaría más información.
-- **Leer detrás de los datos:** ¿cómo calcula el DANE el IPC, y qué ciudades y productos incluye?
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Una parte de la serie**</span>
-
-Con la tabla `inflacion`, grafique solo los años de 2019 a 2025. Marque con una etiqueta el valor máximo.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r fig-reto4, fig.width=8, fig.height=4.2, fig.cap="Variación anual del IPC, 2019 a 2025. Fuente: DANE", fig.alt="Línea de 2019 a 2025 con el máximo marcado en 13.12 por ciento en 2022", out.width="100%"}
-reciente <- subset(inflacion, anio >= 2019)
-maximo <- subset(reciente, variacion == max(variacion))
-
-ggplot(reciente, aes(x = anio, y = variacion)) +
-  geom_line(color = "#034A94", linewidth = 1) +
-  geom_point(color = "#034A94", size = 2.5) +
-  geom_text(data = maximo, aes(label = variacion), vjust = -1, size = 4.8) +
-  scale_x_continuous(breaks = 2019:2025) +
-  scale_y_continuous(limits = c(0, 15), breaks = seq(0, 15, 3), expand = c(0, 0)) +
-  labs(x = "Año", y = "Variación anual (%)") +
-  theme_minimal(base_size = 14) +
-  theme(panel.grid.minor.x = element_blank(), plot.margin = margin(10, 20, 5, 5))
-```
-
-</details>
-</div>
 
 <br/>
 

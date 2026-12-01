@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Indicadores de forma**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -225,96 +224,6 @@ Por sí solos no bastan para decidir si unos datos siguen una distribución norm
 | Decir que la curtosis mide lo puntiaguda que es la curva | Es una explicación antigua               | Interpretarla por las colas                       |
 | Confundir el lado de la asimetría                | Se mira el pico, no la cola                      | El nombre lo da el lado de la cola larga          |
 | Usar estos indicadores con muy pocos datos       | Un solo dato los cambia mucho                    | Mirar los datos o un gráfico                      |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Identifique la forma**</span>
-
-Una variable tiene una media de 40, una mediana de 55 y una cola larga hacia los valores bajos. ¿Qué signo espera en su coeficiente de asimetría?
-
-<details>
-<summary>Ver solución</summary>
-
-Negativo, porque la cola larga está hacia la izquierda.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. La edad de los atletas**</span>
-
-Calcule la asimetría y la curtosis de `edad` en `CarreraLuz22` e interprete los resultados.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-c(asimetria = skewness(CarreraLuz22$edad), curtosis = kurtosis(CarreraLuz22$edad))
-```
-
-La asimetría es positiva: hay una cola hacia las edades altas. La curtosis es cercana a cero: las colas son similares a las de una normal.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Hombres y mujeres**</span>
-
-Use `tapply()` para calcular la asimetría del tiempo según `sex`. ¿En qué grupo la cola derecha es más marcada?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-tapply(tiempo, CarreraLuz22$sex, skewness)
-```
-
-En los hombres, cuya asimetría es mayor.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. El efecto de un dato extremo**</span>
-
-Calcule la asimetría y la curtosis del tiempo de los hombres con y sin el mayor tiempo de la carrera. ¿Qué concluye?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-hombres <- tiempo[CarreraLuz22$sex == "Hombre"]
-sin_maximo <- hombres[hombres < max(hombres)]
-
-c(asimetria = skewness(hombres), curtosis = kurtosis(hombres))
-c(asimetria = skewness(sin_maximo), curtosis = kurtosis(sin_maximo))
-```
-
-Un solo dato cambia mucho los dos coeficientes, y en especial la curtosis. Conviene revisar los valores extremos antes de interpretarlos.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Un resumen completo**</span>
-
-Escriba un párrafo que describa los precios de las viviendas con un indicador de centro, uno de dispersión y uno de forma.
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-c(mediana = median(precio), Q1 = unname(quantile(precio, 0.25)),
-  Q3 = unname(quantile(precio, 0.75)), asimetria = skewness(precio))
-```
-
-Una redacción posible es: *El precio mediano fue de 330 millones, y la mitad central de los precios estuvo entre 220 y 540 millones. La distribución es asimétrica a la derecha, porque hay viviendas con precios muy altos.*
-
-</details>
-</div>
 
 <br/>
 

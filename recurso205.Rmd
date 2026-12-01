@@ -1,6 +1,5 @@
 ---
 title: <span style="color:#034a94"> **Indicadores de dispersión**</span>
-author: "Métodos y Simulación Estadística"
 output:
   html_document:
     toc: yes
@@ -303,105 +302,6 @@ El grupo 1 tiene baja variabilidad y el grupo 2, alta.
 | Aplicar la regla empírica a datos muy asimétricos | Solo vale para distribuciones de campana           | Usar la regla de Chebyshev o revisar los datos    |
 | Usar el CV con una media cercana a cero o con valores negativos | La razón pierde sentido             | Usar otro indicador                               |
 | `mad(x)` no coincide con el cálculo a mano        | `mad()` multiplica por 1.4826                      | Usar `constant = 1`                               |
-
-<br/>
-
-## <span style="color:#034a94">**Retos**</span>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 1. Calcule a mano**</span>
-
-Calcule la media, la varianza y la desviación estándar de 2, 4, 4 y 6. Compruebe el resultado en **R**.
-
-<details>
-<summary>Ver solución</summary>
-
-La media es 4. Las desviaciones son -2, 0, 0 y 2, y sus cuadrados suman 8. Entonces, $s^2 = 8/3 = 2.67$ y $s = 1.63$.
-
-```{r}
-x <- c(2, 4, 4, 6)
-c(media = mean(x), varianza = var(x), desviacion = sd(x))
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 2. Hombres y mujeres**</span>
-
-Calcule la desviación estándar y el coeficiente de variación del tiempo para hombres y mujeres. ¿Qué grupo tiene mayor dispersión relativa?
-
-<details>
-<summary>Ver solución</summary>
-
-```{r}
-tapply(tiempo, CarreraLuz22$sex, sd)
-tapply(tiempo, CarreraLuz22$sex, cv)
-```
-
-Los hombres tienen mayor dispersión relativa.
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 3. Cambio de unidades**</span>
-
-Los tiempos en minutos tienen una desviación estándar de `r round(sd(tiempo), 2)`. Sin usar los datos, ¿cuál es la desviación estándar en segundos? ¿Cambia el coeficiente de variación?
-
-<details>
-<summary>Ver solución</summary>
-
-La desviación estándar se multiplica por 60. El coeficiente de variación no cambia, porque la media también se multiplica por 60.
-
-```{r}
-c(minutos = sd(tiempo), segundos = sd(60 * tiempo))
-c(minutos = cv(tiempo), segundos = cv(60 * tiempo))
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 4. Un bono para todos**</span>
-
-Se suman 0.5 puntos a todas las notas de un grupo. ¿Qué ocurre con la media, con la desviación estándar y con el coeficiente de variación? Compruébelo con 3, 3.5, 4 y 4.5.
-
-<details>
-<summary>Ver solución</summary>
-
-La media aumenta 0.5 y la desviación estándar no cambia. Por eso, el coeficiente de variación disminuye.
-
-```{r}
-notas <- c(3, 3.5, 4, 4.5)
-
-c(media = mean(notas), desviacion = sd(notas), cv = cv(notas))
-c(media = mean(notas + 0.5), desviacion = sd(notas + 0.5), cv = cv(notas + 0.5))
-```
-
-</details>
-</div>
-
-<div class="content-box-yellow">
-### <span style="color:#686868">**Reto 5. Aplique la regla de Chebyshev**</span>
-
-Sin mirar la forma de los datos, ¿qué porcentaje mínimo debe estar a menos de 2 desviaciones estándar de la media? ¿Se cumple en la edad de los atletas?
-
-<details>
-<summary>Ver solución</summary>
-
-Debe ser al menos $1 - 1/2^2 = 75 \%$.
-
-```{r}
-edad <- CarreraLuz22$edad
-
-100 * mean(abs(edad - mean(edad)) <= 2 * sd(edad))
-```
-
-Se cumple.
-
-</details>
-</div>
 
 <br/>
 

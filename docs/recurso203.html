@@ -9,7 +9,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Métodos y Simulación Estadística" />
 
 
 <title> Indicadores de centro</title>
@@ -332,7 +331,7 @@ div.tocify {
   <a href="index.html">
     <span class="fa fa-home"></span>
      
-    Métodos
+    Inicio
   </a>
 </li>
 <li class="dropdown">
@@ -454,24 +453,6 @@ div.tocify {
     </li>
   </ul>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Casos e informe
-     
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-    <li>
-      <a href="recurso50a.html">Caso 1</a>
-    </li>
-    <li>
-      <a href="recurso51a.html">Caso 2</a>
-    </li>
-    <li>
-      <a href="recurso52a.html">¿Cómo escribir un informe?</a>
-    </li>
-  </ul>
-</li>
 <li>
   <a href="recurso60a.html">Referencias</a>
 </li>
@@ -489,7 +470,6 @@ div.tocify {
 
 <h1 class="title toc-ignore"><span style="color:#034a94">
 <strong>Indicadores de centro</strong></span></h1>
-<h4 class="author">Métodos y Simulación Estadística</h4>
 
 </div>
 
@@ -831,99 +811,6 @@ posición</td>
 </tr>
 </tbody>
 </table>
-<p><br/></p>
-</div>
-<div id="retos" class="section level2">
-<h2><span style="color:#034a94"><strong>Retos</strong></span></h2>
-<div id="reto-1.-mediana-con-un-número-par-de-datos"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 1. Mediana con un número
-par de datos</strong></span></h3>
-<p>Calcule a mano la mediana de 12, 7, 20, 15, 9 y 30. Compruebe el
-resultado con <code>median()</code>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Ordenados, los datos son 7, 9, 12, 15, 20 y 30. Como <span
-class="math inline">\(n = 6\)</span>, se promedian las posiciones 3 y 4:
-<span class="math inline">\((12 + 15) / 2 = 13.5\)</span>.</p>
-<pre class="r"><code>median(c(12, 7, 20, 15, 9, 30))</code></pre>
-<pre><code>[1] 13.5</code></pre>
-</details>
-</div>
-<div id="reto-2.-hombres-y-mujeres"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 2. Hombres y
-mujeres</strong></span></h3>
-<p>Con <code>tapply()</code>, calcule la media y la mediana del tiempo
-en minutos según <code>sex</code> en <code>CarreraLuz22</code>. ¿Quiénes
-tuvieron menor tiempo promedio? ¿En qué grupo la media supera a la
-mediana?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>tapply(tiempo, CarreraLuz22$sex, mean)</code></pre>
-<pre><code>  Hombre    Mujer 
-62.04079 70.36416 </code></pre>
-<pre class="r"><code>tapply(tiempo, CarreraLuz22$sex, median)</code></pre>
-<pre><code>  Hombre    Mujer 
-60.09167 68.99167 </code></pre>
-<p>Los hombres tuvieron menor tiempo promedio. En los dos grupos, la
-media supera a la mediana.</p>
-</details>
-</div>
-<div id="reto-3.-la-moda-de-las-viviendas"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 3. La moda de las
-viviendas</strong></span></h3>
-<p>Use <code>table()</code> y <code>which.max()</code> para hallar la
-moda del número de habitaciones en <code>vivienda_faltantes</code>.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>names(which.max(table(vivienda_faltantes$habitac)))</code></pre>
-<pre><code>[1] &quot;3&quot;</code></pre>
-<p>La moda es 3 habitaciones.</p>
-</details>
-</div>
-<div id="reto-4.-compare-tres-centros"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 4. Compare tres
-centros</strong></span></h3>
-<p>Calcule la media, la media truncada al 10 % en cada extremo y la
-mediana de los tiempos de todos los atletas. ¿Qué observa?</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<pre class="r"><code>c(media = mean(tiempo), truncada = mean(tiempo, trim = 0.10), mediana = median(tiempo))</code></pre>
-<pre><code>   media truncada  mediana 
-65.26274 64.64266 63.50833 </code></pre>
-<p>La media truncada queda entre la media y la mediana, porque deja por
-fuera los tiempos más extremos.</p>
-</details>
-</div>
-<div id="reto-5.-una-propiedad-de-la-media"
-class="section level3 content-box-yellow">
-<h3><span style="color:#686868"><strong>Reto 5. Una propiedad de la
-media</strong></span></h3>
-<p>Un bono suma 2 puntos a cada nota de un grupo con media de 3.4.
-Después, todas las notas se multiplican por 1.1. ¿Cuál es la nueva
-media? Compruébelo con las notas 3, 3.2, 3.4, 3.6 y 3.8.</p>
-<details>
-<summary>
-Ver solución
-</summary>
-<p>Por las propiedades de la media, la nueva media es <span
-class="math inline">\(1.1 \times (3.4 + 2) = 5.94\)</span>.</p>
-<pre class="r"><code>notas &lt;- c(3, 3.2, 3.4, 3.6, 3.8)
-mean(1.1 * (notas + 2))</code></pre>
-<pre><code>[1] 5.94</code></pre>
-</details>
-</div>
 <p><br/></p>
 </div>
 <div id="libros-y-recursos" class="section level2">
