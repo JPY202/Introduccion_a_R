@@ -1,0 +1,357 @@
+---
+title: <span style="color:#034a94"> **Caso 1. ¿Duermen más los empleados satisfechos?**</span>
+author: "Métodos y Simulación Estadística"
+output:
+  html_document:
+    toc: yes
+    toc_depth: 2
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    code_folding: none
+    css: style.css
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, comment = NA, collapse = FALSE)
+```
+
+<br/>
+
+Un **caso** muestra un estudio descriptivo completo, de los objetivos a las conclusiones, con los métodos de esta unidad. Sirve como modelo para la Actividad 1: qué se hace en cada paso, cómo se escribe cada resultado y qué no se debe concluir.
+
+Esta página usa la base [encuesta_empleados.xlsx](data/encuesta_empleados.xlsx) y los paquetes `readxl`, `e1071` y `ggplot2`. Los bloques de código se ejecutan en orden.
+
+```{r}
+library(readxl)
+library(e1071)
+library(ggplot2)
+```
+
+<br/>
+
+## <span style="color:#034a94">**¿Cuál es el caso?**</span>
+
+El equilibrio entre la vida personal y el trabajo influye en el bienestar de los empleados. La satisfacción con el trabajo no depende solo del entorno laboral: también se relaciona con el descanso, la salud y las responsabilidades fuera del trabajo.
+
+Una empresa encuestó a sus **3,025 empleados** y registró 23 variables sobre su trabajo y sus hábitos. El área de talento humano quiere saber si el descanso, el ejercicio y el estrés se relacionan con la satisfacción y con el cargo, para orientar sus programas de bienestar.
+
+<br/>
+
+## <span style="color:#034a94">**¿Qué objetivos tiene el estudio?**</span>
+
+**Objetivo general.** Describir la relación entre los hábitos de descanso y ejercicio, el estrés, la satisfacción laboral y el cargo de los empleados.
+
+**Objetivos específicos.**
+
+1. Comparar el tiempo de sueño de los empleados según su nivel de satisfacción laboral.
+2. Describir si el tiempo de actividad física semanal se relaciona con el tiempo de sueño.
+3. Comparar el nivel de estrés de los empleados según su cargo.
+
+Los tres objetivos empiezan con un verbo que se puede cumplir con los datos (comparar, describir). Un estudio descriptivo no puede **demostrar** que una variable cause otra, así que los objetivos no lo prometen.
+
+<br/>
+
+## <span style="color:#034a94">**¿Qué variables se usan?**</span>
+
+La base tiene los nombres de las variables en inglés. Se seleccionan las cinco que piden los objetivos y se les da un nombre en español.
+
+```{r}
+encuesta <- read_excel("data/encuesta_empleados.xlsx")
+dim(encuesta)
+```
+
+```{r}
+empleados <- data.frame(
+  satisfaccion = encuesta$JobSatisfaction,
+  sueno        = encuesta$SleepHours,
+  actividad    = encuesta$PhysicalActivityHours,
+  estres       = encuesta$Stress,
+  cargo        = encuesta$JobLevel
+)
+head(empleados)
+```
+
+**Tabla 1.** Descripción y clasificación de las variables.
+
+| Variable | Nombre en la base | Descripción | Valores | Clasificación |
+|:---------|:------------------|:------------|:--------|:--------------|
+| `satisfaccion` | `JobSatisfaction` | Satisfacción con el trabajo | 1 (muy poco satisfecho) a 5 (muy satisfecho) | Cualitativa ordinal |
+| `sueno` | `SleepHours` | Horas de sueño por noche | 4 a 10 horas | Cuantitativa continua |
+| `actividad` | `PhysicalActivityHours` | Horas de actividad física a la semana | 0 a 5 horas | Cuantitativa continua |
+| `estres` | `Stress` | Nivel de estrés percibido | 1 (muy bajo) a 5 (muy alto) | Cualitativa ordinal |
+| `cargo` | `JobLevel` | Cargo del empleado | Pasante, Junior, Intermedio, Líder, Gerente | Cualitativa ordinal |
+
+La satisfacción y el estrés se registran con números, pero son **escalas ordinales**: el 4 indica más satisfacción que el 2, pero no el doble. Por eso se resumen con porcentajes y medianas, no con medias. El cargo se ordena de menor a mayor jerarquía; la base no trae ese orden, así que es un supuesto del estudio.
+
+```{r}
+empleados$cargo <- factor(empleados$cargo,
+                          levels = c("Pasante", "Junior", "Intermedio", "Líder", "Gerente"))
+empleados$satisfaccion <- factor(empleados$satisfaccion, levels = 1:5)
+```
+
+<br/>
+
+## <span style="color:#034a94">**¿Los datos tienen problemas?**</span>
+
+Antes de describir, se revisan duplicados, faltantes y valores imposibles ([¿Cómo organizar los datos?](recurso401.html)).
+
+```{r}
+sum(duplicated(encuesta$EmpID))
+colSums(is.na(empleados))
+```
+
+```{r}
+range(empleados$sueno)
+range(empleados$actividad)
+table(empleados$cargo, useNA = "ifany")
+```
+
+No hay identificadores repetidos ni datos faltantes, los rangos son posibles y todos los cargos son válidos. La base se puede usar sin depurar.
+
+<br/>
+
+## <span style="color:#034a94">**¿Cómo son los empleados?**</span>
+
+Se describe cada variable por separado antes de cruzarlas ([Indicadores estadísticos](recurso202.html)).
+
+```{r}
+indicadores <- function(x) {
+  c(Mínimo = min(x), Q1 = unname(quantile(x, 0.25)), Mediana = median(x),
+    Media = mean(x), Q3 = unname(quantile(x, 0.75)), Máximo = max(x),
+    `CV (%)` = 100 * sd(x) / mean(x), Asimetría = skewness(x, type = 3),
+    Curtosis = kurtosis(x, type = 3))
+}
+tabla2 <- rbind(`Sueño (horas)` = indicadores(empleados$sueno),
+                `Actividad física (horas a la semana)` = indicadores(empleados$actividad))
+tabla2 <- data.frame(Variable = rownames(tabla2), round(tabla2, 2), check.names = FALSE)
+knitr::kable(tabla2, row.names = FALSE, caption = "Tabla 2. Indicadores de las variables cuantitativas")
+```
+
+```{r}
+porcentaje <- function(x) round(100 * prop.table(table(x, dnn = NULL)), 1)
+porcentaje(empleados$satisfaccion)
+porcentaje(empleados$estres)
+porcentaje(empleados$cargo)
+```
+
+- La mitad de los empleados duerme 7 horas o menos, y la mitad central duerme entre 6.3 y 7.7 horas. La distribución es casi simétrica (asimetría 0.08) y la dispersión relativa es baja (CV de 14.3 %).
+- La actividad física va de 0 a 5 horas a la semana, con mediana de 2 horas. Su dispersión relativa es alta (CV de 47.6 %): hay quienes no hacen ejercicio y quienes llegan al máximo.
+- El 58.4 % está satisfecho o muy satisfecho (niveles 4 y 5), y el 77.5 % reporta estrés bajo o muy bajo (niveles 1 y 2).
+- El cargo más frecuente es gerente (35.3 %).
+
+<br/>
+
+## <span style="color:#034a94">**Objetivo 1. ¿Duermen más los empleados satisfechos?**</span>
+
+Para comparar una variable numérica entre grupos se usan cajas o densidades por grupo y una tabla de indicadores por grupo ([¿Qué tipos de gráficos existen?](recurso301.html)).
+
+```{r, fig.width=8, fig.height=4.5, fig.cap="Horas de sueño según el nivel de satisfacción laboral"}
+ggplot(empleados, aes(x = satisfaccion, y = sueno)) +
+  geom_boxplot(fill = "#D8ECF7", color = "#034A94", width = 0.6) +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 3, color = "#D55E00") +
+  labs(x = "Satisfacción laboral (1 = muy poco, 5 = muy satisfecho)",
+       y = "Horas de sueño por noche") +
+  theme_minimal()
+```
+
+```{r}
+tabla3 <- do.call(rbind, tapply(empleados$sueno, empleados$satisfaccion, indicadores))
+tabla3 <- cbind(n = as.vector(table(empleados$satisfaccion)), tabla3,
+                `Duerme 7 h o más (%)` = 100 * tapply(empleados$sueno >= 7,
+                                                      empleados$satisfaccion, mean))
+tabla3 <- data.frame(Satisfacción = 1:5, round(tabla3, 2), check.names = FALSE)
+knitr::kable(tabla3, row.names = FALSE,
+             caption = "Tabla 3. Horas de sueño según el nivel de satisfacción laboral")
+```
+
+- La mediana de sueño sube de 6.6 horas en el nivel 1 a 7.2 horas en el nivel 5 (Tabla 3). Los niveles 2 a 4 quedan en medio, entre 6.8 y 7.1 horas, sin un orden estricto.
+- La diferencia más clara está en el porcentaje que duerme 7 horas o más: 34.8 % en el nivel 1 frente a 57.2 % y 59.5 % en los niveles 4 y 5.
+- Las cajas se traslapan mucho (Figura 1): en todos los niveles hay empleados que duermen 4 horas y otros que duermen 9 o más. La diferencia entre los grupos es pequeña frente a la variación dentro de cada grupo.
+- Las cinco distribuciones son casi simétricas (asimetría entre 0.00 y 0.33) y tienen dispersión parecida (CV entre 13.3 % y 15.8 %). El nivel 2 tiene la mayor proporción de valores atípicos según la regla de 1.5 RIC.
+
+<div class="content-box-gray">
+**Cuidado con la conclusión.** Los datos muestran una **asociación**: los empleados más satisfechos tienden a dormir algo más. No muestran que dormir más aumente la satisfacción ni lo contrario, porque las dos variables se midieron al mismo tiempo y otras variables, como la carga de trabajo, pueden influir en ambas ([Conceptos básicos](recurso200.html)). Tampoco se puede llamar a la diferencia **significativa**: esa palabra exige una prueba estadística, que se estudia en la Unidad 2.
+</div>
+
+<br/>
+
+## <span style="color:#034a94">**Objetivo 2. ¿Se relaciona la actividad física con el sueño?**</span>
+
+Para dos variables cuantitativas se usa un diagrama de dispersión ([¿Cómo graficar relaciones y cambios en el tiempo?](recurso304.html)). Con 3,025 puntos, muchos quedan uno encima de otro; la transparencia (`alpha`) deja ver dónde se acumulan.
+
+```{r, fig.width=8, fig.height=4.5, fig.cap="Horas de sueño según las horas de actividad física semanal"}
+ggplot(empleados, aes(x = actividad, y = sueno)) +
+  geom_point(alpha = 0.15, color = "#034A94") +
+  geom_smooth(method = "loess", se = FALSE, color = "#D55E00") +
+  labs(x = "Actividad física (horas a la semana)", y = "Horas de sueño por noche") +
+  theme_minimal()
+```
+
+La línea naranja resume la tendencia: muestra el promedio aproximado del sueño para cada valor de actividad física. Para confirmarlo con números, se agrupa la actividad física en intervalos y se compara el sueño en cada uno.
+
+```{r}
+grupo_actividad <- cut(empleados$actividad, breaks = c(0, 1, 2, 3, 5),
+                       right = FALSE, include.lowest = TRUE)
+tabla4 <- do.call(rbind, tapply(empleados$sueno, grupo_actividad,
+                                function(x) c(n = length(x), Q1 = unname(quantile(x, 0.25)),
+                                              Mediana = median(x), Media = mean(x),
+                                              Q3 = unname(quantile(x, 0.75)))))
+tabla4 <- data.frame(`Actividad (horas a la semana)` = rownames(tabla4), round(tabla4, 2),
+                     check.names = FALSE)
+knitr::kable(tabla4, row.names = FALSE,
+             caption = "Tabla 4. Horas de sueño según las horas de actividad física semanal")
+```
+
+- La nube de puntos no muestra ninguna tendencia (Figura 2), y la línea de tendencia es casi horizontal en 7 horas.
+- En los cuatro grupos de actividad física, la mediana de sueño es 7 horas y los cuartiles casi no cambian (Tabla 4).
+- En estos datos, los empleados que hacen más ejercicio no duermen más ni menos que los demás.
+
+Un resultado sin relación también es un resultado, y se reporta. En un estudio real convendría revisar cómo se midieron las dos variables: si se reportaron de memoria, el error de medición puede ocultar una relación.
+
+<br/>
+
+## <span style="color:#034a94">**Objetivo 3. ¿Cambia el estrés según el cargo?**</span>
+
+Para dos variables cualitativas se usa una tabla cruzada con porcentajes por fila y un gráfico de barras apiladas al 100 % ([¿Cómo graficar variables categóricas?](recurso302.html)). Los porcentajes se calculan dentro de cada cargo, porque los cargos tienen tamaños muy distintos: hay 202 pasantes y 1,069 gerentes.
+
+```{r}
+tabla5 <- round(100 * prop.table(table(empleados$cargo, empleados$estres), margin = 1), 1)
+tabla5 <- data.frame(Cargo = rownames(tabla5), unclass(tabla5), check.names = FALSE)
+knitr::kable(tabla5, row.names = FALSE, caption = "Tabla 5. Nivel de estrés según el cargo (porcentaje por fila)")
+```
+
+```{r, fig.width=8, fig.height=4.5, fig.cap="Nivel de estrés según el cargo"}
+ggplot(empleados, aes(x = cargo, fill = factor(estres, levels = 5:1))) +
+  geom_bar(position = "fill") +
+  scale_y_continuous(labels = function(x) paste0(100 * x, " %")) +
+  scale_fill_manual(values = c("#B2182B", "#EF8A62", "#FDDBC7", "#92C5DE", "#2166AC"),
+                    name = "Estrés\n(1 = muy bajo)") +
+  labs(x = "Cargo", y = "Porcentaje de empleados") +
+  theme_minimal()
+```
+
+```{r}
+round(100 * tapply(empleados$estres >= 4, empleados$cargo, mean), 1)
+```
+
+- En todos los cargos, la mayoría reporta estrés muy bajo: entre el 53.5 % de los pasantes y el 61.5 % de los junior (Tabla 5).
+- El estrés alto o muy alto (niveles 4 y 5) crece levemente con la jerarquía: 6.4 % en pasantes, 7.8 % en junior, 8.0 % en intermedios, 9.1 % en líderes y 9.3 % en gerentes.
+- Las barras de la Figura 3 son casi iguales entre cargos. La diferencia de 3 puntos porcentuales en estrés alto es pequeña, y con solo 202 pasantes puede deberse a la variación de la muestra.
+
+<br/>
+
+## <span style="color:#034a94">**¿Qué se concluye?**</span>
+
+1. **Sueño y satisfacción.** Los empleados más satisfechos duermen algo más: el porcentaje que duerme 7 horas o más pasa de 34.8 % en el nivel más bajo de satisfacción a 59.5 % en el más alto. La diferencia es pequeña frente a la variación dentro de cada nivel.
+2. **Actividad física y sueño.** No se observa relación: la mediana de sueño es 7 horas en todos los grupos de actividad física.
+3. **Estrés y cargo.** El estrés es bajo en toda la empresa y casi igual entre cargos. El estrés alto aumenta levemente con la jerarquía, de 6.4 % en pasantes a 9.3 % en gerentes.
+
+**Recomendación.** Si la empresa quiere mejorar la satisfacción, el descanso es la variable que muestra relación en estos datos, y podría incluirse en sus programas de bienestar. Antes de invertir en ellos, conviene un estudio que siga a los mismos empleados en el tiempo, para saber si la relación es causal.
+
+**Limitaciones.** Los datos son de un solo momento y autorreportados, y el orden de los cargos es un supuesto. Las diferencias se describen, pero no se prueban: eso se hace con los métodos de la Unidad 2.
+
+<br/>
+
+## <span style="color:#034a94">**Errores frecuentes**</span>
+
+| Problema | Causa | Solución |
+|:---------|:------|:---------|
+| Se calcula la media del estrés o de la satisfacción | Se tratan como números porque se registraron con números | Son ordinales: usar porcentajes y medianas |
+| Se comparan conteos entre cargos | Los cargos tienen tamaños distintos | Usar porcentajes por fila |
+| Se escribe "diferencia significativa" | Se usa la palabra en sentido común | Sin una prueba, escribir "diferencia observada" |
+| Se concluye que dormir más aumenta la satisfacción | Se confunde asociación con causalidad | Describir la asociación y nombrar otras explicaciones |
+| Los puntos del diagrama de dispersión forman una mancha | Hay miles de puntos superpuestos | Usar `alpha` o agrupar una de las variables |
+| Las categorías del gráfico salen en orden alfabético | La variable es texto | Convertirla en `factor()` con el orden de los niveles |
+| Se describen todas las variables de la base | No se parte de los objetivos | Seleccionar solo las variables que piden los objetivos |
+
+<br/>
+
+## <span style="color:#034a94">**Retos**</span>
+
+<div class="content-box-yellow">
+### <span style="color:#686868">**Reto 1. Otra forma de comparar**</span> {.toc-ignore}
+
+Grafique las densidades del sueño de los niveles 1 y 5 de satisfacción en el mismo gráfico. ¿Qué muestra que no muestren las cajas?
+
+<details>
+<summary>Ver solución</summary>
+
+```{r, fig.width=8, fig.height=4}
+extremos <- subset(empleados, satisfaccion %in% c("1", "5"))
+ggplot(extremos, aes(x = sueno, fill = satisfaccion)) +
+  geom_density(alpha = 0.5) +
+  labs(x = "Horas de sueño por noche", y = "Densidad", fill = "Satisfacción") +
+  theme_minimal()
+```
+
+La curva del nivel 5 está un poco a la derecha, pero las dos se traslapan casi por completo. La densidad muestra la forma completa de cada grupo; las cajas solo muestran cinco números, pero permiten comparar muchos grupos a la vez.
+
+</details>
+</div>
+
+<div class="content-box-yellow">
+### <span style="color:#686868">**Reto 2. Satisfacción y estrés**</span> {.toc-ignore}
+
+Calcule el porcentaje de empleados satisfechos o muy satisfechos (niveles 4 y 5) para cada nivel de estrés. ¿Hay relación?
+
+<details>
+<summary>Ver solución</summary>
+
+```{r}
+satisfecho <- empleados$satisfaccion %in% c("4", "5")
+round(100 * tapply(satisfecho, empleados$estres, mean), 1)
+```
+
+Sí. El porcentaje de satisfechos baja de 65.5 % entre quienes reportan estrés muy bajo a 28.9 % entre quienes reportan estrés muy alto, y baja en cada nivel. Es una asociación más marcada que la del sueño. El último porcentaje se calcula con solo 76 empleados (2.5 %), así que es menos preciso.
+
+</details>
+</div>
+
+<div class="content-box-yellow">
+### <span style="color:#686868">**Reto 3. Corrija la conclusión**</span> {.toc-ignore}
+
+Un informe dice: "Los gerentes tienen más estrés que los pasantes, porque tienen más responsabilidades". ¿Qué problemas tiene la frase?
+
+<details>
+<summary>Ver solución</summary>
+
+Tiene tres problemas. La diferencia es pequeña (9.3 % frente a 6.4 % con estrés alto) y no se probó. La explicación "porque tienen más responsabilidades" es una causa que los datos no miden. Y la frase oculta que la mayoría de los empleados de todos los cargos reporta estrés muy bajo.
+
+</details>
+</div>
+
+<div class="content-box-yellow">
+### <span style="color:#686868">**Reto 4. Un objetivo nuevo**</span> {.toc-ignore}
+
+Escriba un objetivo específico sobre la carga de trabajo (`Workload`, de 1 a 5) y la satisfacción, y diga con qué tabla y qué gráfico lo respondería.
+
+<details>
+<summary>Ver solución</summary>
+
+Por ejemplo: "Comparar la satisfacción laboral de los empleados según su carga de trabajo". Las dos variables son ordinales, así que se usa una tabla cruzada con porcentajes por fila y un gráfico de barras apiladas al 100 %, como en el objetivo 3.
+
+</details>
+</div>
+
+<br/>
+
+## <span style="color:#034a94">**Libros y recursos**</span>
+
+### <span style="color:#034a94">**Libros para leer gratis**</span> {.toc-ignore}
+
+- Çetinkaya-Rundel, M. y Hardin, J. [*Introduction to Modern Statistics*](https://www.openintro.org/book/ims/). OpenIntro. Los capítulos de exploración de datos muestran cómo describir y comparar variables.
+- Wickham, H., Çetinkaya-Rundel, M. y Grolemund, G. (2023). [*R for Data Science*](https://r4ds.hadley.nz/) (2.ª ed.). O'Reilly Media. Tiene un capítulo sobre [análisis exploratorio](https://r4ds.hadley.nz/eda.html).
+
+<br/>
+
+## <span style="color:#034a94">**Referencias**</span>
+
+- Çetinkaya-Rundel, M. y Hardin, J. [*Introduction to Modern Statistics*](https://www.openintro.org/book/ims/). OpenIntro.
+- Wickham, H., Çetinkaya-Rundel, M. y Grolemund, G. (2023). [*R for Data Science*](https://r4ds.hadley.nz/) (2.ª ed.). O'Reilly Media.
+
+<br/>
+
+*Última revisión: 13 de noviembre de 2026.*
+
+<br/><br/>
